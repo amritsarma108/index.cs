@@ -1,0 +1,3678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KSSS Computer - Class 8</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #1a237e;
+      --primary-mid: #283593;
+      --accent: #1565c0;
+      --accent-light: #e8f0fe;
+      --highlight: #ffeb3b;
+      --success: #2e7d32;
+      --warning: #e65100;
+      --danger: #c62828;
+      --surface: #ffffff;
+      --bg: #f0f4ff;
+      --text-primary: #1a1a2e;
+      --text-muted: #5f6368;
+      --border: #e0e7ff;
+      --radius-card: 12px;
+      --radius-btn: 8px;
+      --radius-pill: 24px;
+      --shadow-card: 0 2px 12px rgba(26,35,126,0.08);
+      --top-h: 64px;
+      --bottom-h: 76px;
+    }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.55;
+      transition: background 250ms ease, color 250ms ease;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    body.dark {
+      --surface: #0f172a;
+      --bg: #070b18;
+      --text-primary: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border: rgba(224,231,255,0.15);
+      --accent-light: rgba(232,240,254,0.08);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+
+    /* Splash */
+    #splash {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      display: grid;
+      place-items: center;
+      z-index: 9999;
+      opacity: 1;
+      transition: opacity 250ms ease;
+    }
+    #splash.hidden { opacity: 0; pointer-events: none; }
+
+    .splash-logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #fff;
+      user-select: none;
+    }
+    .splash-logo .mark {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: var(--highlight);
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      font-weight: 800;
+      font-family: Poppins, sans-serif;
+      animation: popIn 900ms ease both;
+    }
+    .splash-logo .text {
+      font-family: Poppins, sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      font-size: 20px;
+    }
+    .splash-logo .sub {
+      margin-top: 4px;
+      font-weight: 500;
+      opacity: 0.9;
+      font-size: 14px;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.85) rotate(-8deg); }
+      50% { transform: scale(1.06) rotate(5deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    /* Header */
+    header {
+      height: var(--top-h);
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: #fff;
+      box-shadow: 0 2px 12px rgba(26,35,126,0.12);
+    }
+
+    .header-inner {
+      height: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 260px;
+    }
+
+    .brand .mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--highlight);
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      font-weight: 800;
+      font-family: Poppins, sans-serif;
+    }
+
+    .brand .title {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand .title .h1 {
+      font-family: Poppins, sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      opacity: 0.95;
+    }
+
+    .brand .title .h2 {
+      font-family: Poppins, sans-serif;
+      font-weight: 600;
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .header-center {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    .search-wrap { position: relative; width: min(640px, 100%); }
+
+    .search {
+      width: 100%;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: var(--radius-pill);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 250ms ease;
+    }
+
+    .search:focus-within {
+      background: rgba(255,255,255,0.22);
+      border-color: rgba(255,255,255,0.35);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    }
+
+    .search .icon { opacity: 0.95; font-size: 14px; }
+
+    .search input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #fff;
+    }
+
+    .search input::placeholder { color: rgba(255,255,255,0.85); }
+
+    .search-results {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      margin-top: 10px;
+      width: 100%;
+      max-width: 640px;
+      background: var(--surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow-card);
+      padding: 8px;
+      display: none;
+      max-height: 320px;
+      overflow: auto;
+      z-index: 2000;
+    }
+
+    .search-wrap.open .search-results { display: block; }
+
+    .result-item {
+      padding: 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      transition: all 250ms ease;
+    }
+
+    .result-item:hover { background: var(--accent-light); }
+
+    .result-item .tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(21,101,192,0.10);
+      border: 1px solid rgba(21,101,192,0.18);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .result-item .meta { font-size: 13px; color: var(--text-muted); margin-top: 2px; font-weight: 600; }
+    .result-item .main { font-family: Poppins, sans-serif; font-weight: 600; }
+
+    .header-right {
+      min-width: 260px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar-wrap { display: flex; gap: 10px; align-items: center; }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.25);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-family: Poppins, sans-serif;
+    }
+
+    .avatar-name { display: flex; flex-direction: column; line-height: 1.1; max-width: 120px; }
+    .avatar-name .name { font-family: Poppins, sans-serif; font-weight: 700; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .avatar-name .cls { font-size: 12px; opacity: 0.9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .notif-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #fff;
+      cursor: pointer;
+      transition: all 250ms ease;
+    }
+
+    .notif-btn:hover { background: rgba(255,255,255,0.22); transform: translateY(-1px); }
+
+    .dm-btn {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.18);
+      cursor: pointer;
+      transition: all 250ms ease;
+      color: #fff;
+      user-select: none;
+      font-weight: 800;
+      font-family: Poppins, sans-serif;
+    }
+
+    .dm-btn:hover { background: rgba(255,255,255,0.22); transform: translateY(-1px); }
+
+    /* Onboarding modal */
+    #onboardOverlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5,8,20,0.55);
+      display: none;
+      place-items: center;
+      z-index: 2500;
+    }
+
+    #onboardOverlay.show { display: grid; }
+
+    .modal {
+      width: min(560px, calc(100vw - 32px));
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 30px 90px rgba(0,0,0,0.35);
+      padding: 18px;
+      overflow: hidden;
+    }
+
+    .modal .mhead { display: flex; align-items: center; gap: 12px; }
+    .modal .mhead .mark {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: var(--accent-light);
+      border: 1px solid rgba(21,101,192,0.18);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+    }
+
+    .modal h2 { font-family: Poppins, sans-serif; font-weight: 700; font-size: 18px; }
+    .modal p { margin-top: 6px; color: var(--text-muted); font-weight: 600; }
+
+    .modal .form { margin-top: 14px; display: grid; gap: 12px; }
+
+    .field label { display: block; font-size: 13px; font-weight: 800; margin-bottom: 6px; font-family: Poppins, sans-serif; }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 12px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(232,240,254,0.25);
+      outline: none;
+      transition: all 250ms ease;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .field input:focus, .field select:focus {
+      border-color: rgba(21,101,192,0.6);
+      box-shadow: 0 0 0 4px rgba(21,101,192,0.15);
+    }
+
+    .cta {
+      margin-top: 6px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--primary-mid) 100%);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: Poppins, sans-serif;
+      font-weight: 800;
+      cursor: pointer;
+      width: 100%;
+      transition: all 250ms ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta:hover { transform: translateY(-2px); filter: brightness(1.05); }
+
+    .cta .arrow { display: inline-block; margin-left: 8px; transition: transform 250ms ease; animation: arrowWiggle 900ms ease-in-out infinite; }
+
+    @keyframes arrowWiggle {
+      0%,100% { transform: translateX(0); }
+      50% { transform: translateX(4px); }
+    }
+
+    .toast { margin-top: 10px; font-size: 13px; color: var(--text-muted); font-weight: 600; text-align: center; }
+
+    /* Layout */
+    .app {
+      padding-top: var(--top-h);
+      padding-bottom: calc(var(--bottom-h) + 10px);
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 18px;
+    }
+
+    aside.sidebar {
+      position: sticky;
+      top: calc(var(--top-h) + 18px);
+      height: calc(100vh - (var(--top-h) + 28px));
+      overflow: auto;
+      padding: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+    }
+
+    .student-card {
+      background: linear-gradient(135deg, var(--accent-light), rgba(232,240,254,0.25));
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .student-top { display: flex; gap: 12px; align-items: center; }
+    .student-top .avatar { width: 52px; height: 52px; background: rgba(21,101,192,0.12); border: 1px solid rgba(21,101,192,0.18); color: var(--accent); }
+    .student-top .who .nm { font-family: Poppins, sans-serif; font-weight: 800; font-size: 14px; }
+    .student-top .who .cl { margin-top: 2px; font-size: 12px; color: var(--text-muted); font-weight: 600; }
+
+    .xp-bar { margin-top: 12px; background: rgba(21,101,192,0.08); border: 1px solid rgba(21,101,192,0.16); border-radius: 999px; height: 10px; overflow: hidden; }
+    .xp-fill { height: 100%; width: 40%; background: linear-gradient(90deg, var(--accent), var(--highlight)); transition: width 500ms ease; }
+    .xp-meta { display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; color: var(--text-muted); font-weight: 800; }
+
+    .chapter-list { margin-top: 10px; display: flex; flex-direction: column; gap: 10px; padding-bottom: 10px; }
+
+    .chapter-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 250ms ease;
+      background: rgba(232,240,254,0.25);
+      user-select: none;
+    }
+
+    .chapter-item:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(26,35,126,0.10); }
+    .chapter-item.locked { opacity: 0.55; cursor: not-allowed; }
+    .chapter-item.in-progress { border-color: rgba(21,101,192,0.35); }
+    .chapter-item.completed { border-color: rgba(46,125,50,0.45); }
+    .chapter-item.active { background: var(--accent-light); border-color: rgba(21,101,192,0.55); }
+
+    .chapter-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .chapter-left { display: flex; align-items: center; gap: 10px; }
+    .chapter-ic { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: rgba(21,101,192,0.12); border: 1px solid rgba(21,101,192,0.18); font-size: 18px; }
+    .chapter-name { font-family: Poppins, sans-serif; font-weight: 800; font-size: 13px; }
+
+    .chapter-meta { margin-top: 8px; display: flex; align-items: center; gap: 10px; }
+    .mini-bar { flex: 1; height: 8px; border-radius: 999px; background: rgba(26,35,126,0.10); overflow: hidden; border: 1px solid rgba(26,35,126,0.10); }
+    .mini-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--highlight)); transition: width 250ms ease; }
+    .mini-pct { font-size: 12px; font-weight: 800; color: var(--accent); min-width: 40px; text-align: right; }
+    .chapter-status { font-size: 16px; width: 22px; display: grid; place-items: center; }
+
+    .sidebar-bottom { margin-top: 16px; display: flex; justify-content: center; }
+    .gear-btn { width: 42px; height: 42px; border-radius: 14px; background: rgba(232,240,254,0.35); border: 1px solid var(--border); cursor: pointer; transition: all 250ms ease; }
+    .gear-btn:hover { transform: translateY(-2px); background: rgba(232,240,254,0.65); }
+
+    main {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 16px;
+      overflow: hidden;
+    }
+
+    /* Learn desktop sizing */
+    #screen-learn { min-width: 0; }
+    #screen-learn #learnViewHost { min-height: calc(100vh - 130px); }
+
+
+    .screen {
+      display: none;
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 250ms ease, transform 250ms ease;
+    }
+
+    .screen.active { display: block; }
+    .screen.enter { opacity: 0; transform: translateY(10px); }
+
+    /* Home */
+    .home-banner {
+      border-radius: 12px;
+      padding: 18px;
+      color: #fff;
+      background: linear-gradient(120deg, var(--primary) 0%, var(--accent) 50%, rgba(21,101,192,0.85) 100%);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .home-banner::after {
+      content: "";
+      position: absolute;
+      inset: -40% -20%;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.35), transparent 55%),
+        radial-gradient(circle at 80% 40%, rgba(255,235,59,0.30), transparent 60%);
+      animation: glowMove 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes glowMove {
+      0%,100% { transform: translate3d(0,0,0); }
+      50% { transform: translate3d(3%, 2%, 0); }
+    }
+
+    .home-banner .row { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .home-banner h1 { font-family: Poppins, sans-serif; font-weight: 800; font-size: 22px; }
+
+    .goal-wrap { display: flex; align-items: center; gap: 12px; }
+    .ring {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: conic-gradient(var(--highlight) var(--p), rgba(255,235,59,0.18) 0);
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .ring span { background: rgba(0,0,0,0.10); width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-family: Poppins, sans-serif; }
+    .student-streak { margin-top: 6px; font-weight: 900; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(180px, 1fr)); gap: 12px; margin-top: 14px; }
+
+    .stat {
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(232,240,254,0.75), rgba(232,240,254,0.25));
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 2px 12px rgba(26,35,126,0.06);
+    }
+
+    .stat .k { font-size: 13px; color: var(--text-muted); font-weight: 800; }
+    .stat .v { margin-top: 6px; font-size: 26px; font-family: Poppins, sans-serif; font-weight: 800; }
+
+    .grid-chapters { display: grid; grid-template-columns: repeat(3, minmax(240px, 1fr)); gap: 12px; margin-top: 14px; }
+
+    .chapter-card {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 14px;
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      transition: all 250ms ease;
+      box-shadow: var(--shadow-card);
+      min-height: 240px;
+    }
+
+    .chapter-card:hover { transform: translateY(-3px); border-color: rgba(21,101,192,0.35); }
+
+    .chapter-card .top-bg { position: absolute; inset: -30% -30% auto -30%; height: 150px; background: var(--cg); opacity: 0.18; border-radius: 999px; transform: rotate(-10deg); pointer-events: none; }
+    .chapter-card .header { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+
+    .chapter-card .emoji {
+      width: 54px; height: 54px; border-radius: 16px;
+      background: rgba(255,255,255,0.55);
+      border: 1px solid rgba(255,255,255,0.8);
+      display: grid; place-items: center; font-size: 26px;
+    }
+
+    .chapter-card .badge {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(46,125,50,0.18);
+      border: 1px solid rgba(46,125,50,0.35);
+      display: grid; place-items: center; color: var(--success);
+      font-weight: 900;
+    }
+
+    .chapter-card h3 { position: relative; z-index: 1; margin-top: 10px; font-family: Poppins; font-weight: 800; font-size: 16px; }
+    .chapter-card p { position: relative; z-index: 1; margin-top: 6px; color: var(--text-muted); font-size: 13px; }
+
+    .chapter-card .prog { margin-top: 12px; position: relative; z-index: 1; }
+    .chapter-card .prog .line { display:flex; justify-content: space-between; font-size: 12px; font-weight: 800; color: var(--text-muted); }
+    .chapter-card .prog .bar { margin-top: 8px; height: 10px; border-radius: 999px; background: rgba(26,35,126,0.08); border: 1px solid var(--border); overflow: hidden; }
+    .chapter-card .prog .fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--highlight)); transition: width 250ms ease; }
+
+    .chapter-card .actions { position: relative; z-index: 1; display: flex; gap: 10px; margin-top: 14px; }
+
+    .btn { border: none; border-radius: var(--radius-btn); padding: 10px 14px; cursor: pointer; transition: all 250ms ease; font-weight: 800; font-family: Poppins; }
+    .btn.primary { background: linear-gradient(135deg, var(--accent) 0%, var(--primary-mid) 100%); color: #fff; }
+    .btn.primary:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    .btn.ghost { background: rgba(232,240,254,0.6); border: 1px solid rgba(21,101,192,0.18); color: var(--accent); }
+
+    .section-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 12px; margin-top: 14px; }
+    .card { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); padding: 14px; box-shadow: var(--shadow-card); }
+    .card h2 { font-family: Poppins; font-weight: 800; font-size: 16px; margin-bottom: 10px; }
+
+    .activity { display: flex; flex-direction: column; gap: 10px; }
+    .activity .item { padding: 10px 12px; border-radius: 12px; background: rgba(232,240,254,0.35); border: 1px solid rgba(224,231,255,0.6); }
+    .activity .item .t { font-size: 13px; font-weight: 800; font-family: Poppins; }
+    .activity .item .m { font-size: 12px; color: var(--text-muted); margin-top: 2px; font-weight: 800; }
+
+    .quote { display: flex; flex-direction: column; gap: 10px; }
+    .quote .q { font-size: 15px; color: var(--text-primary); font-weight: 800; }
+    .quote .by { font-size: 13px; color: var(--text-muted); font-weight: 800; }
+
+    .coming { padding: 24px; border-radius: 12px; background: rgba(232,240,254,0.35); border: 1px dashed rgba(21,101,192,0.25); text-align: center; }
+    .coming h2 { font-family: Poppins; font-weight: 800; }
+    .coming p { margin-top: 8px; color: var(--text-muted); font-weight: 800; }
+
+    /* Bottom tabs (mobile) */
+    .bottom-tabs {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      height: var(--bottom-h);
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      z-index: 2000;
+      display: none;
+    }
+
+    body.dark .bottom-tabs { background: rgba(15,23,42,0.8); }
+
+    .bottom-tabs .inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      padding: 10px 10px;
+      align-items: center;
+    }
+
+    .tab {
+      height: 56px;
+      border-radius: 16px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      transition: all 250ms ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: var(--text-muted);
+      user-select: none;
+      font-weight: 900;
+      font-family: Poppins;
+    }
+
+    .tab span { font-size: 12px; }
+    .tab.active { color: var(--accent); border-color: rgba(21,101,192,0.22); background: rgba(232,240,254,0.55); }
+    .tab .ico { font-size: 18px; line-height: 1; }
+
+    @media (max-width: 1100px) {
+      .app { grid-template-columns: 1fr; }
+      aside.sidebar { display: none; }
+      .bottom-tabs { display: block; }
+      main { margin-bottom: 10px; }
+      .header-center { justify-content: flex-start; }
+      .brand { min-width: auto; }
+    }
+
+    @media (max-width: 720px) {
+      /* Header */
+      .header-center { display: none; }
+
+      /* Sidebar (use bottom tabs only) */
+      aside.sidebar { display: none; }
+
+      /* Home chapter cards responsiveness */
+      .grid-chapters { grid-template-columns: 1fr; }
+
+      /* Stats row */
+      .stats-grid { grid-template-columns: repeat(2, minmax(150px, 1fr)); }
+
+      /* Content cards padding */
+      .card, .student-card, main, aside.sidebar { padding: 12px; }
+
+      /* Section layout */
+      .section-grid { grid-template-columns: 1fr; }
+
+      /* Clamp body text */
+      body { font-size: clamp(13px, 2.5vw, 16px); }
+      h1, h2, h3, .stat .k, .stat .v { font-size: clamp(13px, 2.5vw, 16px); }
+      .grid-chapters { padding: 0; }
+
+      /* Touch targets */
+      .btn { min-height: 44px; }
+
+      /* Bottom navigation */
+      .bottom-tabs { display: block; height: var(--bottom-h); }
+      .bottom-tabs .tab { height: 44px; border-radius: 14px; }
+      .bottom-tabs .inner { grid-template-columns: repeat(6, 1fr); padding: 8px 10px; }
+      .tab span { font-size: 10px; }
+      .tab .ico { font-size: 18px; }
+
+      /* No overflow */
+      body { overflow-x: hidden; }
+      * { max-width: 100%; }
+    }
+
+    /* Learn (mobile + desktop layout stability) */
+    #screen-learn.screen { overflow-x: hidden; }
+    #screen-learn.screen.active { display: block; }
+
+    @media (max-width: 768px) {
+      /* Stack Learn panels vertically */
+      #screen-learn > div[style*="display:flex"] {
+        flex-direction: column !important;
+        gap: 12px !important;
+        height: auto !important;
+      }
+
+      /* Chapter list panel becomes full-width horizontal tab scroller */
+      #learnSidebar {
+        width: 100% !important;
+        min-width: 0 !important;
+        border-radius: 12px !important;
+        padding: 12px !important;
+        overflow-x: hidden;
+      }
+
+      /* Keep the “tree” area horizontal scrollable */
+      #learnChaptersTree {
+        flex-direction: row !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        gap: 8px !important;
+        padding-bottom: 6px !important;
+        white-space: nowrap;
+      }
+
+      /* Make chapter items compact + non-wrapping in the horizontal bar */
+      #learnChaptersTree .chapter-item {
+        flex: 0 0 auto !important;
+        min-width: 180px;
+        padding: 12px !important;
+      }
+
+      /* Lesson content full width below */
+      #screen-learn > div[style*="display:flex"] > div {
+        flex: 1 !important;
+        min-width: 0 !important;
+      }
+
+      /* Font sizes + padding reduction */
+      #screen-learn h2, #screen-learn h3 { font-size: 16px !important; }
+      #screen-learn, #screen-learn * { font-size: 13px !important; }
+      #screen-learn .btn { font-size: 12px !important; }
+
+      /* View mode buttons compact horizontal scroll bar (no wrap) */
+      #screen-learn [data-learn-view] {
+        height: 36px !important;
+        padding: 6px 14px !important;
+        font-size: 12px !important;
+        white-space: nowrap !important;
+      }
+
+      /* The wrapper is the first div after the Selected section; target by presence of the buttons */
+      #screen-learn div[style*="display:flex"][style*="margin-top:14px"] {
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        gap: 8px !important;
+      }
+
+      /* Prevent everything from going off-screen */
+      #screen-learn { padding: 12px !important; overflow-x: hidden !important; }
+      #learnViewHost { width: 100%; overflow-x: hidden; }
+    }
+  </style>
+</head>
+<body>
+  <div id="splash" aria-hidden="true">
+    <div class="splash-logo">
+      <div class="mark">💛</div>
+      <div>
+        <div class="text">KSSS Computer</div>
+        <div class="sub">Class 8</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="onboardOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="onboardTitle">
+      <div class="mhead">
+        <div class="mark">💻</div>
+        <div>
+          <h2 id="onboardTitle">Welcome! Tell us about yourself</h2>
+          <p>We'll save your profile on this device.</p>
+        </div>
+      </div>
+
+      <form class="form" id="onboardForm">
+        <div class="field">
+          <label for="fullName">Full Name <span style="color:var(--danger); font-weight:900;">*</span></label>
+          <input id="fullName" required maxlength="60" placeholder="e.g. Sita Sharma" />
+        </div>
+
+        <div class="field">
+          <label for="classSel">Class</label>
+          <select id="classSel">
+            <option value="8A">8A</option>
+            <option value="8B">8B</option>
+            <option value="8C">8C</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="rollSel">Roll Number</label>
+          <select id="rollSel"></select>
+        </div>
+
+        <button class="cta" type="submit">Start Learning <span class="arrow">→</span></button>
+        <div class="toast">Saved in <b>localStorage</b> as <b>ksss_student</b></div>
+      </form>
+    </div>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="mark">💻</div>
+        <div class="title">
+          <div class="h1">KSSS Computer</div>
+          <div class="h2">Computer Science · Class 8</div>
+        </div>
+      </div>
+
+      <div class="header-center">
+        <div class="search-wrap">
+          <div class="search" role="search">
+            <div class="icon">🔎</div>
+            <input id="globalSearch" autocomplete="off" placeholder="Search lessons, exercises, quizzes..." />
+          </div>
+          <div id="searchResults" class="search-results"></div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="avatar-wrap">
+          <div class="avatar" id="topAvatar">SS</div>
+          <div class="avatar-name">
+            <div class="name" id="topName">Student</div>
+            <div class="cls" id="topClass">Class 8</div>
+          </div>
+        </div>
+
+        <button class="notif-btn" id="notifBtn" title="Notifications" aria-label="Notifications">🔔</button>
+        <div class="dm-btn" id="darkToggle" role="button" tabindex="0" aria-label="Toggle dark mode">🌙 <b>Dark</b></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="student-card">
+        <div class="student-top">
+          <div class="avatar" id="sideAvatar">SS</div>
+          <div class="who">
+            <div class="nm" id="sideName">Student</div>
+            <div class="cl" id="sideClass">8A · Roll 1</div>
+          </div>
+        </div>
+
+        <div class="xp-bar" aria-hidden="true"><div class="xp-fill" id="xpFill" style="width:0%"></div></div>
+        <div class="xp-meta"><span>XP</span><span id="xpText">0 / 1000</span></div>
+      </div>
+
+      <div style="margin: 6px 2px 10px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+        <div style="font-family:Poppins, sans-serif; font-weight:900; color:var(--primary);">📚 Chapters</div>
+      </div>
+
+      <div class="chapter-list" id="chaptersList"></div>
+
+      <div class="sidebar-bottom">
+        <div class="gear-btn" id="settingsBtn" title="Settings" aria-label="Settings">⚙️</div>
+      </div>
+    </aside>
+
+    <main>
+      <section id="screen-home" class="screen active">
+        <div class="home-banner">
+          <div class="row">
+            <div>
+              <h1 id="greeting">Good Morning, Student! 🌟 Ready to learn?</h1>
+              <div class="student-streak" id="streak">🔥 5 day streak!</div>
+            </div>
+            <div class="goal-wrap">
+              <div class="ring" id="goalRing" style="--p: 0%"><span id="goalPct">0%</span></div>
+              <div class="goal" style="min-width: 160px;">
+                <div class="g1" style="font-family:Poppins; font-weight:800; opacity:0.95; font-size:13px;">Today's goal</div>
+                <div class="g2" id="goalChapter" style="font-family:Poppins; font-weight:900; font-size:16px; margin-top:2px;">Chapter 1</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-grid" id="statsGrid"></div>
+
+        <div style="margin-top: 14px; display:flex; align-items:center; justify-content:space-between; gap:12px;">
+          <h2 style="font-family:Poppins, sans-serif; font-weight:900; color:var(--primary);">🧩 Your Chapters</h2>
+        </div>
+
+        <div class="grid-chapters" id="chaptersGrid"></div>
+
+        <div class="section-grid">
+          <div class="card">
+            <h2>🕘 Recent Activity</h2>
+            <div class="activity" id="activityFeed"></div>
+          </div>
+          <div class="card">
+            <h2>💡 Motivation</h2>
+            <div class="quote" id="dailyQuote"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-learn" class="screen">
+        <div style="display:flex; gap:14px; align-items:stretch; height:100%;">
+          <aside id="learnSidebar" style="width:240px; min-width:240px; border:1px solid var(--border); border-radius: var(--radius-card); background: rgba(232,240,254,0.18); padding:12px; box-shadow: var(--shadow-card); overflow:auto;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:6px 6px 10px;">
+              <div style="font-family:Poppins, sans-serif; font-weight:900; color:var(--primary);">📚 Learn</div>
+              <div style="font-size:12px; color:var(--text-muted); font-weight:900;">Study: <span id="learnStudyMinutes">0</span>m</div>
+            </div>
+
+            <div id="learnChaptersTree" style="display:flex; flex-direction:column; gap:8px; padding-bottom:10px;"></div>
+
+            <div style="margin-top:10px; padding-top:10px; border-top:1px solid rgba(224,231,255,0.6);">
+              <div style="font-size:12px; font-weight:900; color:var(--text-muted);">Chapter progress</div>
+              <div style="margin-top:8px; display:flex; flex-direction:column; gap:10px;">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                  <div style="font-family:Poppins; font-weight:900; color:var(--primary);" id="learnActiveChapterLabel">Chapter 1</div>
+                  <div style="font-size:12px; font-weight:900; color:var(--accent);" id="learnActiveChapterPct">0%</div>
+                </div>
+                <div style="height:10px; border-radius:999px; background:rgba(26,35,126,0.08); border:1px solid var(--border); overflow:hidden;">
+                  <div id="learnActiveChapterBar" style="height:100%; width:0%; background:linear-gradient(90deg, var(--accent), var(--highlight)); transition:width 250ms ease;"></div>
+                </div>
+                <div style="font-size:12px; font-weight:900; color:var(--text-muted);" id="learnActiveReadCount">0/6 topics read</div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Middle topic list panel -->
+          <div id="learnTopicsPanel" style="width:280px; min-width:280px; border:1px solid var(--border); border-radius: var(--radius-card); background: rgba(232,240,254,0.12); padding:12px; box-shadow: var(--shadow-card); overflow:auto;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:4px 2px 10px;">
+              <div style="font-family:Poppins, sans-serif; font-weight:900; color:var(--primary);">Topics</div>
+              <div style="font-size:12px; font-weight:900; color:var(--text-muted);">Click to open</div>
+            </div>
+            <div id="learnTopicList" style="display:flex; flex-direction:column; gap:10px; padding-bottom:6px;"></div>
+          </div>
+
+          <div style="flex:1; min-width:0;">
+            <div style="border:1px solid var(--border); border-radius: var(--radius-card); background: rgba(232,240,254,0.12); padding:14px; box-shadow: var(--shadow-card);">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
+                <div>
+                  <div style="font-size:12px; font-weight:900; color:var(--text-muted);">Selected</div>
+                  <h2 style="font-family:Poppins, sans-serif; font-weight:900; margin-top:4px; color:var(--primary);" id="learnTopicHeading">1.1 What is a Computer?</h2>
+                  <div style="margin-top:6px; font-size:13px; font-weight:900; color:var(--text-muted);" id="learnTopicSubheading">Computer Fundamentals · Topic 1</div>
+                </div>
+
+                <div style="display:flex; gap:10px; align-items:center;">
+                  <button class="btn ghost" id="markTopicReadBtn" type="button" style="padding:10px 12px;">✅ Mark as Read</button>
+                  <div id="topicTimerMeta" style="font-size:12px; font-weight:900; color:var(--text-muted); white-space:nowrap;">⏱️ Time: <span id="topicTimeSeconds">0</span>s</div>
+                </div>
+              </div>
+
+              <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
+                <button class="btn" type="button" data-learn-view="read" id="learnTabRead" style="background:rgba(232,240,254,0.65); border:1px solid rgba(21,101,192,0.18); color:var(--accent);">📖 Read</button>
+                <button class="btn" type="button" data-learn-view="slides" id="learnTabSlides" style="background:rgba(255,255,255,0.0); border:1px solid var(--border); color:var(--text-muted);">🎞️ Slides</button>
+                <button class="btn" type="button" data-learn-view="diagram" id="learnTabDiagram" style="background:rgba(255,255,255,0.0); border:1px solid var(--border); color:var(--text-muted);">🖼️ Diagram</button>
+                <button class="btn" type="button" data-learn-view="summary" id="learnTabSummary" style="background:rgba(255,255,255,0.0); border:1px solid var(--border); color:var(--text-muted);">📹 Summary</button>
+              </div>
+
+              <div style="margin-top:14px;" id="learnViewHost"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+
+      <section id="screen-exercises" class="screen">
+        <div class="coming"><h2>🎯 Exercises</h2><p>Coming soon.</p></div>
+      </section>
+
+      <section id="screen-quiz" class="screen">
+        <div class="coming"><h2>🎮 Quiz</h2><p>Coming soon.</p></div>
+      </section>
+
+      <section id="screen-progress" class="screen">
+        <div class="coming"><h2>📊 Progress</h2><p>Coming soon.</p></div>
+      </section>
+
+      <section id="screen-community" class="screen">
+        <div class="coming"><h2>👥 Community</h2><p>Coming soon.</p></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="bottom-tabs" aria-label="Bottom navigation">
+    <div class="inner">
+      <button class="tab active" data-tab="home" type="button"><div class="ico">🏠</div><span>Home</span></button>
+      <button class="tab" data-tab="learn" type="button"><div class="ico">📖</div><span>Learn</span></button>
+      <button class="tab" data-tab="exercises" type="button"><div class="ico">🎯</div><span>Exercises</span></button>
+      <button class="tab" data-tab="quiz" type="button"><div class="ico">🎮</div><span>Quiz</span></button>
+      <button class="tab" data-tab="progress" type="button"><div class="ico">📊</div><span>Progress</span></button>
+      <button class="tab" data-tab="community" type="button"><div class="ico">👥</div><span>Community</span></button>
+    </div>
+  </div>
+
+  <script>
+    const LS = {
+      student: 'ksss_student',
+      progress: 'ksss_progress',
+      answers: 'ksss_answers',
+      community: 'ksss_community',
+      quizScores: 'ksss_quiz_scores'
+    };
+
+    const chapters = [
+      { id: 1, name: 'Computer Fundamentals', icon: '💻' },
+      { id: 2, name: 'History of Computer', icon: '📜' },
+      { id: 3, name: 'Generations of Computer', icon: '⏳' },
+      { id: 4, name: 'Classification of Computer', icon: '🧭' },
+      { id: 5, name: 'Computer Hardware and Software', icon: '⚙️' }
+    ];
+
+    const defaultProgress = {
+      chapters: { '1': 0, '2': 0, '3': 0, '4': 0, '5': 0 },
+      exercisesDone: 0,
+      quizBestPercent: 0,
+      xp: 0,
+      lastActivity: []
+    };
+
+    const quotes = [
+      { q: 'Learning is a journey. Small steps every day add up to big results.', by: 'KSSS Computer' },
+      { q: 'Practice makes progress. Progress makes confidence.', by: 'KSSS Computer' },
+      { q: 'Curiosity + consistency = success.', by: 'KSSS Computer' },
+      { q: 'Be the reason you understand today.', by: 'KSSS Computer' },
+      { q: 'Focus on improving, not being perfect.', by: 'KSSS Computer' }
+    ];
+
+      const appState = { activeChapterId: 1 };
+
+    const safeParse = (json, fallback) => {
+      try { return JSON.parse(json); } catch { return fallback; }
+    };
+
+    const initials = (name) => {
+      const parts = (name || '').trim().split(/\s+/).filter(Boolean);
+      const first = parts[0]?.[0] || 'S';
+      const second = parts.length > 1 ? parts[parts.length - 1][0] : (parts[0]?.[1] || 'S');
+      return (first + second).toUpperCase();
+    };
+
+    const setBodyDark = (enabled) => {
+      document.body.classList.toggle('dark', enabled);
+      const toggle = document.getElementById('darkToggle');
+      if (toggle) toggle.innerHTML = enabled ? '☀️ <b>Light</b>' : '🌙 <b>Dark</b>';
+    };
+
+    function animateSplash() {
+      const splash = document.getElementById('splash');
+      const firstOpen = !localStorage.getItem('ksss_first_opened');
+      if (!firstOpen) { splash.classList.add('hidden'); return; }
+      setTimeout(() => {
+        localStorage.setItem('ksss_first_opened', '1');
+        splash.classList.add('hidden');
+      }, 2000);
+    }
+
+    const getStudent = () => safeParse(localStorage.getItem(LS.student), null);
+
+    const getProgress = () => {
+      const p = safeParse(localStorage.getItem(LS.progress), null);
+      if (!p) return structuredClone(defaultProgress);
+      return {
+        ...structuredClone(defaultProgress),
+        ...p,
+        chapters: { ...structuredClone(defaultProgress.chapters), ...(p.chapters || {}) },
+        lastActivity: Array.isArray(p.lastActivity) ? p.lastActivity : []
+      };
+    };
+
+    const saveProgress = (p) => localStorage.setItem(LS.progress, JSON.stringify(p));
+
+    const addActivity = (text) => {
+      const p = getProgress();
+      p.lastActivity = [{ text, at: new Date().toISOString() }, ...(p.lastActivity || [])].slice(0, 5);
+      saveProgress(p);
+      renderActivity();
+    };
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+      const map = {
+        home: 'screen-home',
+        learn: 'screen-learn',
+        exercises: 'screen-exercises',
+        quiz: 'screen-quiz',
+        progress: 'screen-progress',
+        community: 'screen-community'
+      };
+      const next = document.getElementById(map[tab]);
+      if (!next) return;
+
+      document.querySelectorAll('main .screen').forEach(s => s.classList.remove('active'));
+      next.classList.add('active');
+      next.classList.remove('enter');
+      next.classList.add('enter');
+      requestAnimationFrame(() => next.classList.remove('enter'));
+
+      /* Ensure Learn shows meaningful default content on first activation */
+      if (tab === 'learn') {
+        const host = document.getElementById('learnViewHost');
+        const heading = document.getElementById('learnTopicHeading');
+        const sub = document.getElementById('learnTopicSubheading');
+
+        const loadDefault = () => {
+          if (heading) heading.textContent = '1.1 What is a Computer?';
+          if (sub) sub.textContent = 'Computer Fundamentals · Topic 1';
+          if (host && (!host.innerHTML || host.innerHTML.trim().length === 0)) {
+            host.innerHTML = '<div class="coming" style="padding:16px;"><h2 style="font-size:16px;">READ</h2><p>Default loaded: Chapter 1 Topic 1.</p></div>';
+          }
+        };
+
+        loadDefault();
+      }
+    }
+
+
+    function openOnboarding() {
+      const overlay = document.getElementById('onboardOverlay');
+      overlay.classList.add('show');
+      overlay.setAttribute('aria-hidden', 'false');
+
+      const rollSel = document.getElementById('rollSel');
+      rollSel.innerHTML = '';
+      for (let i = 1; i <= 60; i++) {
+        const opt = document.createElement('option');
+        opt.value = String(i);
+        opt.textContent = String(i);
+        rollSel.appendChild(opt);
+      }
+      rollSel.value = '1';
+      document.getElementById('fullName').focus();
+    }
+
+    function closeOnboarding() {
+      const overlay = document.getElementById('onboardOverlay');
+      overlay.classList.remove('show');
+      overlay.setAttribute('aria-hidden', 'true');
+    }
+
+    function renderTopProfile() {
+      const student = getStudent();
+      const name = student?.fullName || 'Student';
+      const cls = student?.className || '8A';
+      const roll = student?.rollNumber || 1;
+
+      document.getElementById('topAvatar').textContent = initials(name);
+      document.getElementById('sideAvatar').textContent = initials(name);
+      document.getElementById('topName').textContent = name;
+      document.getElementById('sideName').textContent = name;
+
+      document.getElementById('topClass').textContent = `Class ${cls}`;
+      document.getElementById('sideClass').textContent = `${cls} · Roll ${roll}`;
+    }
+
+    function renderXP() {
+      const p = getProgress();
+      const xp = Number(p.xp || 0);
+      const max = 1000;
+      const pct = Math.max(0, Math.min(100, Math.round((xp / max) * 100)));
+      document.getElementById('xpFill').style.width = pct + '%';
+      document.getElementById('xpText').textContent = `${xp} / ${max}`;
+    }
+
+    function chapterLockStatus(chapterId, prog) {
+      return { locked: false };
+    }
+
+
+    function renderChaptersSidebar() {
+      const list = document.getElementById('chaptersList');
+      const p = getProgress();
+
+      list.innerHTML = '';
+      chapters.forEach(ch => {
+        const progPct = Number(p.chapters[String(ch.id)] || 0);
+        const { locked } = chapterLockStatus(ch.id, p);
+        const completed = progPct === 100;
+        const inProgress = progPct > 0 && progPct < 100;
+
+        const el = document.createElement('div');
+        el.className = [
+          'chapter-item',
+          /* Always unlocked */
+          completed ? 'completed' : inProgress ? 'in-progress' : '',
+          ch.id === appState.activeChapterId ? 'active' : ''
+        ].filter(Boolean).join(' ');
+
+        const statusIcon = completed ? '✅' : inProgress ? '🟦' : '';
+
+
+        el.innerHTML = `
+          <div class="chapter-row">
+            <div class="chapter-left">
+              <div class="chapter-ic">${ch.icon}</div>
+              <div>
+                <div class="chapter-name">Ch${ch.id} · ${ch.name}</div>
+              </div>
+            </div>
+            <div class="chapter-status">${statusIcon}</div>
+          </div>
+          <div class="chapter-meta">
+            <div class="mini-bar"><div class="mini-fill" style="width:${progPct}%"></div></div>
+            <div class="mini-pct">${progPct}%</div>
+          </div>
+        `;
+
+        el.addEventListener('click', () => {
+          if (locked) return;
+          appState.activeChapterId = ch.id;
+          renderChaptersSidebar();
+          renderHome();
+          addActivity(`Opened Chapter ${ch.id} · ${ch.name}`);
+
+        });
+
+        list.appendChild(el);
+      });
+    }
+
+    function renderStats() {
+      const p = getProgress();
+      const completedCount = chapters.filter(c => (p.chapters[String(c.id)] || 0) === 100).length;
+      const exercisesDone = Number(p.exercisesDone || 0);
+      const best = Number(p.quizBestPercent || 0);
+      const xp = Number(p.xp || 0);
+
+      const grid = document.getElementById('statsGrid');
+      grid.innerHTML = '';
+
+      const items = [
+        { k: '📚 Chapters Completed', v: `${completedCount}/5` },
+        { k: '✅ Exercises Done', v: `${exercisesDone}/120` },
+        { k: '🏆 Quiz Best Score', v: `${best}%` },
+        { k: '⭐ XP Points', v: `${xp}` }
+      ];
+
+      items.forEach(it => {
+        const el = document.createElement('div');
+        el.className = 'stat';
+        el.innerHTML = `<div class="k">${it.k}</div><div class="v">${it.v}</div>`;
+        grid.appendChild(el);
+      });
+    }
+
+    function renderChaptersGrid() {
+      const p = getProgress();
+      const grid = document.getElementById('chaptersGrid');
+      grid.innerHTML = '';
+
+      const gradients = [
+        'linear-gradient(135deg, #1565c0 0%, #1a237e 100%)',
+        'linear-gradient(135deg, #283593 0%, #1565c0 100%)',
+        'linear-gradient(135deg, #1565c0 0%, #ffeb3b 100%)',
+        'linear-gradient(135deg, #1a237e 0%, #e8f0fe 100%)',
+        'linear-gradient(135deg, #1565c0 0%, #2e7d32 100%)'
+      ];
+
+      chapters.forEach((ch, idx) => {
+        const progPct = Number(p.chapters[String(ch.id)] || 0);
+        const { locked } = chapterLockStatus(ch.id, p);
+        const completed = progPct === 100;
+        const inProgress = progPct > 0 && progPct < 100;
+
+        const card = document.createElement('div');
+        card.className = 'chapter-card';
+        card.style.setProperty('--cg', gradients[idx % gradients.length]);
+
+        card.innerHTML = `
+          <div class="top-bg"></div>
+          <div class="header">
+            <div class="emoji">${ch.icon}</div>
+            ${completed ? '<div class="badge">✓</div>' : locked ? '<div class="badge" style="background:rgba(224,231,255,0.6);border-color:rgba(224,231,255,0.9);color:var(--text-muted);">🔒</div>' : ''}
+          </div>
+          <h3>Ch${ch.id} · ${ch.name}</h3>
+          <p>Short description placeholder for ${ch.name}.</p>
+          <div class="prog">
+            <div class="line"><span>Progress</span><span style="color:var(--accent);">${progPct}%</span></div>
+            <div class="bar"><div class="fill" style="width:${progPct}%"></div></div>
+          </div>
+          <div class="actions">
+            <button class="btn ${completed ? 'ghost' : 'primary'}" ${locked ? 'disabled style="opacity:0.6; cursor:not-allowed;"' : ''}>
+              ${completed ? 'Review' : inProgress ? 'Continue' : 'Start'} ${locked ? '' : '→'}
+            </button>
+          </div>
+        `;
+
+        card.querySelector('button').addEventListener('click', () => {
+          /* Always unlocked */
+          appState.activeChapterId = ch.id;
+          if (ch.id === 1) {
+            switchTab('learn');
+          } else {
+            renderChaptersSidebar();
+            renderHome();
+          }
+
+          addActivity(`${completed ? 'Reviewed' : inProgress ? 'Continued' : 'Started'} Chapter ${ch.id}`);
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    function renderGoal() {
+      const p = getProgress();
+      const target = chapters.find(ch => (p.chapters[String(ch.id)] || 0) < 100) || chapters[chapters.length - 1];
+      const progPct = Number(p.chapters[String(target.id)] || 0);
+      document.getElementById('goalPct').textContent = `${progPct}%`;
+      document.getElementById('goalRing').style.setProperty('--p', `${progPct}%`);
+      document.getElementById('goalChapter').textContent = `Chapter ${target.id}`;
+    }
+
+    function renderQuote() {
+      const d = new Date();
+      const idx = (d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate()) % quotes.length;
+      const { q, by } = quotes[idx];
+      document.getElementById('dailyQuote').innerHTML = `<div class="q">“${q}”</div><div class="by">— ${by}</div>`;
+    }
+
+    function renderActivity() {
+      const p = getProgress();
+      const feed = document.getElementById('activityFeed');
+      const items = (p.lastActivity || []).slice(0, 5);
+
+      if (!items.length) {
+        feed.innerHTML = `
+          <div class="activity" style="gap:10px;">
+            <div class="item"><div class="t">Start your journey!</div><div class="m">Your recent actions will appear here.</div></div>
+            <div class="item"><div class="t">Tip</div><div class="m">Complete lessons and exercises to unlock chapters.</div></div>
+          </div>
+        `;
+        return;
+      }
+
+      feed.innerHTML = '';
+      items.forEach(it => {
+        const when = new Date(it.at);
+        const time = when.toLocaleString([], { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+        const el = document.createElement('div');
+        el.className = 'item';
+        el.innerHTML = `<div class="t">${it.text}</div><div class="m">${time}</div>`;
+        feed.appendChild(el);
+      });
+    }
+
+    function renderStreak() {
+      const k = 'ksss_streak';
+      const streakData = JSON.parse(localStorage.getItem('ksss_streak')) || { lastDate: null, count: 0, best: 0 };
+      const s = streakData;
+      const streak = s || { lastDate: null, count: 0, best: 0 };
+      const today = new Date();
+      const todayKey = today.toISOString().slice(0, 10);
+
+      if (streak.lastDate !== todayKey) {
+        const y = new Date();
+        y.setDate(y.getDate() - 1);
+        const yKey = y.toISOString().slice(0, 10);
+        s.count = s.lastDate === yKey ? Math.min(999, (s.count || 0) + 1) : 1;
+        s.lastDate = todayKey;
+        localStorage.setItem(k, JSON.stringify(s));
+      }
+
+      document.getElementById('streak').textContent = `🔥 ${s.count || 1} day streak!`;
+    }
+
+    function renderHome() {
+      const student = getStudent();
+      const name = student?.fullName || 'Student';
+      document.getElementById('greeting').textContent = `Good Morning, ${name}! 🌟 Ready to learn?`;
+      renderGoal();
+      renderStats();
+      renderChaptersGrid();
+      renderActivity();
+      renderQuote();
+      renderStreak();
+    }
+
+    // Search foundation (real-time, later extended)
+    const searchIndex = (() => {
+      const items = [];
+      chapters.forEach(ch => {
+        items.push({ type: 'Lesson', title: ch.name, meta: `Chapter ${ch.id}` });
+        items.push({ type: 'Exercise', title: `Exercises for ${ch.name}`, meta: `Chapter ${ch.id}` });
+        items.push({ type: 'Quiz', title: `Quiz for ${ch.name}`, meta: `Chapter ${ch.id}` });
+      });
+      return items;
+    })();
+
+    function escapeHtml(s) {
+      return String(s)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '<')
+        .replaceAll('>', '>')
+        .replaceAll('"', '"')
+        .replaceAll("'", '&#39;');
+    }
+
+    function renderSearchResults(q) {
+      const wrap = document.querySelector('.search-wrap');
+      const box = document.getElementById('searchResults');
+
+      if (!q || q.trim().length < 2) {
+        box.innerHTML = '';
+        wrap.classList.remove('open');
+        return;
+      }
+
+      const query = q.trim().toLowerCase();
+      const results = searchIndex
+        .filter(it => (it.title + ' ' + it.meta + ' ' + it.type).toLowerCase().includes(query))
+        .slice(0, 8);
+
+      box.innerHTML = results.map(r => `
+        <div class="result-item">
+          <div class="tag">${escapeHtml(r.type)}</div>
+          <div>
+            <div class="main">${escapeHtml(r.title)}</div>
+            <div class="meta">${escapeHtml(r.meta)}</div>
+          </div>
+        </div>
+      `).join('');
+
+      wrap.classList.toggle('open', results.length > 0);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      animateSplash();
+
+      const pref = localStorage.getItem('ksss_dark_mode');
+      setBodyDark(pref === '1');
+
+      const dm = document.getElementById('darkToggle');
+      dm.addEventListener('click', () => {
+        const enabled = !document.body.classList.contains('dark');
+        setBodyDark(enabled);
+        localStorage.setItem('ksss_dark_mode', enabled ? '1' : '0');
+      });
+
+      const student = getStudent();
+      if (!student || !student.fullName) openOnboarding();
+
+      // init storage keys
+      if (!localStorage.getItem(LS.progress)) saveProgress(structuredClone(defaultProgress));
+      if (!localStorage.getItem(LS.answers)) localStorage.setItem(LS.answers, JSON.stringify({}));
+      if (!localStorage.getItem(LS.community)) localStorage.setItem(LS.community, JSON.stringify({}));
+      if (!localStorage.getItem(LS.quizScores)) localStorage.setItem(LS.quizScores, JSON.stringify({}));
+
+      document.getElementById('onboardForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fullName = document.getElementById('fullName').value.trim();
+        const className = document.getElementById('classSel').value;
+        const rollNumber = parseInt(document.getElementById('rollSel').value, 10);
+
+        if (!fullName) return;
+
+        localStorage.setItem(LS.student, JSON.stringify({
+          fullName,
+          className,
+          rollNumber
+        }));
+
+        closeOnboarding();
+        renderTopProfile();
+        renderXP();
+        renderChaptersSidebar();
+        renderHome();
+      });
+
+      document.querySelectorAll('.tab').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      const search = document.getElementById('globalSearch');
+      search.addEventListener('input', e => renderSearchResults(e.target.value));
+      document.addEventListener('click', (e) => {
+        const wrap = document.querySelector('.search-wrap');
+        if (!wrap.contains(e.target)) wrap.classList.remove('open');
+      });
+
+      // If already onboarded, render immediately
+      if (student?.fullName) {
+        renderTopProfile();
+        renderXP();
+        renderChaptersSidebar();
+        renderHome();
+      } else {
+        // still render baseline placeholders
+        renderChaptersSidebar();
+        renderHome();
+      }
+
+      /* =============================
+         Learn screen full renderer
+         ============================= */
+
+      /* =============================
+         Part A — Content Rendering Engine (textbook-grade)
+         ============================= */
+
+      // Fix: the legacy renderer below redeclared LESSON_DATA.
+      // We comment out the legacy LESSON_DATA block and switch the legacy renderer
+      // to use the new engine’s LESSON_DATA.
+
+      
+      /*
+      // Add required CSS classes if not already present
+      (function ensureLessonCss(){
+
+        const id = 'ksss-lesson-css';
+        if (document.getElementById(id)) return;
+        const s = document.createElement('style');
+        s.id = id;
+        s.textContent = `
+          .info-box { background:#e8f0fe; border-left:5px solid #1565c0; padding:14px 18px; border-radius:0 12px 12px 0; margin:16px 0; font-size:14px; font-weight:500; line-height:1.6; }
+          .warn-box { background:#fff3e0; border-left:5px solid #f57c00; padding:14px 18px; border-radius:0 12px 12px 0; margin:16px 0; font-size:13px; }
+          .success-box { background:#e8f5e9; border-left:5px solid #2e7d32; padding:14px 18px; border-radius:0 12px 12px 0; margin:16px 0; font-size:13px; }
+          .did-you-know { background:linear-gradient(135deg,#fff8e1,#fffde7); border:1px solid #f9a825; border-radius:12px; padding:14px 18px; margin:16px 0; font-size:13px; }
+          .did-you-know::before { content:'💡 Did You Know? '; font-weight:700; color:#f57c00; }
+          .char-card { background:#f8f9ff; border:1px solid #e0e7ff; border-radius:12px; padding:18px; margin:12px 0; transition:all .25s; }
+          .char-card:hover { box-shadow:0 6px 20px rgba(26,35,126,.1); transform:translateY(-2px); }
+          .char-card h3 { font-size:15px; color:#1a237e; margin-bottom:8px; display:flex; align-items:center; gap:8px; }
+          .char-card p { font-size:13px; line-height:1.75; color:#333; margin:0; }
+          .compare-table { width:100%; border-collapse:collapse; margin:16px 0; border-radius:12px; overflow:hidden; }
+          .compare-table th { background:#1a237e; color:white; padding:12px 14px; text-align:left; font-size:13px; }
+          .compare-table td { padding:10px 14px; border-bottom:1px solid #e0e7ff; font-size:13px; }
+          .compare-table tr:nth-child(even) td { background:#f0f4ff; }
+          .lesson-h2 { font-size:22px; font-weight:700; color:#1a237e; margin:0 0 6px; }
+          .lesson-h3 { font-size:16px; font-weight:600; color:#283593; margin:18px 0 8px; }
+          .lesson-p { font-size:14px; line-height:1.85; color:#2c2c2c; margin-bottom:14px; }
+          .key-list { padding-left:0; list-style:none; margin:12px 0; }
+          .key-list li { padding:7px 10px 7px 28px; position:relative; font-size:13px; border-bottom:1px solid #f0f4ff; }
+          .key-list li::before { content:'✦'; position:absolute; left:8px; color:#1565c0; font-size:11px; top:9px; }
+          .nepal-box { background:linear-gradient(135deg,#e8f5e9,#f1f8e9); border:1px solid #81c784; border-radius:12px; padding:14px 18px; margin:16px 0; }
+          .nepal-box::before { content:'🇳🇵 Nepal Connection: '; font-weight:700; color:#2e7d32; font-size:13px; }
+          .example-box { background:#f3e5f5; border-left:5px solid #7c4dff; padding:14px 18px; border-radius:0 12px 12px 0; margin:16px 0; font-size:13px; }
+          .example-box::before { content:'📌 Example: '; font-weight:700; color:#7c4dff; }
+        `;
+        document.head.appendChild(s);
+      })();
+
+      let slideIndex = 0;
+      let autoAdvance = false;
+      let slideAutoTimer = null;
+
+      const DIAGRAMS = {
+        // Shared diagram UI helpers (header, tooltip, fade-in)
+        _ui: {
+          fadeIn: (rootEl) => {
+            if (!rootEl) return;
+            rootEl.style.opacity = '0';
+            rootEl.style.transition = 'opacity 0.5s ease';
+            requestAnimationFrame(() => { rootEl.style.opacity = '1'; });
+          },
+          ensureBaseStyles: () => {
+            if (document.getElementById('ksss-diag-css')) return;
+            const s = document.createElement('style');
+            s.id = 'ksss-diag-css';
+            s.textContent = `
+              .diag-root{position:relative;}
+              .diag-header{font-family:Poppins, sans-serif; font-weight:900; color:var(--primary); margin-bottom:10px;}
+              .diag-hint{font-size:12px; font-weight:900; color:var(--text-muted); margin-top:6px;}
+              .diag-element{cursor:pointer;}
+              .diag-tip{position:fixed; z-index:5000; min-width:260px; max-width:320px; padding:12px 14px; background:var(--surface); color:var(--text-primary); border:1px solid var(--border); border-radius:14px; box-shadow:0 20px 60px rgba(0,0,0,0.25); transform:translate(-50%,-120%); opacity:0; pointer-events:none; transition:opacity 120ms ease;}
+              body.dark .diag-tip{background:#0f172a;}
+              .diag-tip.show{opacity:1;}
+              .diag-tip .row{display:flex; align-items:flex-start; justify-content:space-between; gap:10px;}
+              .diag-tip h4{font-family:Poppins, sans-serif; font-weight:900; font-size:14px; margin:0; color:var(--primary);}
+              .diag-tip p{margin-top:8px; font-size:13px; font-weight:700; color:var(--text-muted); line-height:1.45;}
+              .diag-tip .close{border:none; background:rgba(232,240,254,0.65); border:1px solid rgba(21,101,192,0.18); color:var(--accent); padding:6px 10px; border-radius:12px; cursor:pointer; font-weight:900; font-family:Poppins;}
+              body.dark .diag-tip .close{background:rgba(232,240,254,0.10);}
+              @media (max-width:767px){
+                .diag-tip{min-width:220px; max-width:280px;}
+              }
+              .diag-fade{opacity:0; transition:opacity 0.5s ease;}
+              .diag-card{background:rgba(232,240,254,0.35); border:1px solid var(--border); border-radius:14px; padding:14px;}
+            `;
+            document.head.appendChild(s);
+          }
+        },
+        chapter1-ipo: (el) => {
+          // Diagram 1 — IPO Cycle
+          const root = document.createElement('div');
+          root.className = 'diag-root';
+          el.innerHTML = '';
+          el.appendChild(root);
+
+          DIAGRAMS._ui.ensureBaseStyles();
+
+          root.innerHTML = `
+            <div class="diag-header">🖼️ IPO Cycle — click any box to learn more</div>
+            <div style="display:flex; justify-content:center;"> 
+              <div style="max-width:820px; width:100%;">
+                <div id="ksssIpoWrap" style="position:relative;">
+                  <svg viewBox="0 0 900 260" width="100%" height="auto" role="img" aria-label="IPO cycle" style="overflow:visible;">
+                    <style>
+                      .box{fill:rgba(21,101,192,0.95); stroke:#fff; stroke-width:3;}
+                      .box2{fill:rgba(40,53,147,0.95);}
+                      .box3{fill:rgba(46,125,50,0.95);}
+                      .box4{fill:rgba(230,81,0,0.95);}
+                      .boxLabel{font:900 22px Poppins, sans-serif; fill:#fff;}
+                      .boxEmoji{font:700 28px Poppins, sans-serif; fill:#fff;}
+                      .arrow{stroke:#fff; stroke-width:5; fill:none; marker-end:url(#m); opacity:0.95;}
+                      .dash{stroke-dasharray:10 8; animation:dash 1.2s linear infinite;}
+                      @keyframes dash{to{stroke-dashoffset:-120}}
+                      .tooltip-ready{cursor:pointer;}
+                    </style>
+                    <defs>
+                      <marker id="m" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                        <path d="M0,0 L0,6 L6,3 z" fill="#fff" />
+                      </marker>
+                    </defs>
+
+                    <rect x="55" y="55" rx="18" ry="18" width="210" height="110" class="box tooltip-ready" data-stage="INPUT" />
+                    <text x="160" y="105" text-anchor="middle" class="boxLabel">INPUT</text>
+                    <text x="160" y="145" text-anchor="middle" class="boxEmoji">📥</text>
+
+                    <rect x="345" y="55" rx="18" ry="18" width="210" height="110" class="box2 tooltip-ready" data-stage="PROCESS" />
+                    <text x="450" y="105" text-anchor="middle" class="boxLabel">PROCESS</text>
+                    <text x="450" y="145" text-anchor="middle" class="boxEmoji">⚙️</text>
+
+                    <rect x="635" y="55" rx="18" ry="18" width="210" height="110" class="box3 tooltip-ready" data-stage="OUTPUT" />
+                    <text x="740" y="105" text-anchor="middle" class="boxLabel">OUTPUT</text>
+                    <text x="740" y="145" text-anchor="middle" class="boxEmoji">📤</text>
+
+                    <path d="M 265 110 L 345 110" class="arrow dash" />
+                    <path d="M 555 110 L 635 110" class="arrow dash" />
+
+                    <rect x="420" y="175" rx="20" ry="20" width="220" height="70" class="box4 tooltip-ready" data-stage="STORAGE" />
+                    <text x="530" y="215" text-anchor="middle" class="boxLabel" style="font-size:20px;">STORAGE</text>
+
+                    <path d="M 450 165 L 530 175" class="arrow" style="stroke-width:4;"/>
+                    <path d="M 550 165 L 530 175" class="arrow" style="stroke-width:4;"/>
+
+                    <g id="gearLayer" transform="translate(450,110)">
+                      <g id="gearSpin" style="transform-origin:0px 0px;">
+                        <circle r="34" fill="rgba(255,235,59,0.20)" stroke="rgba(255,255,255,0.35)" stroke-width="3" />
+                        <circle r="14" fill="rgba(255,255,255,0.28)" />
+                        <path d="M 0 -44 L 10 -44 L 10 -34 L 0 -34 Z" fill="rgba(255,255,255,0.35)"/>
+                        <path d="M 0 44 L 10 44 L 10 34 L 0 34 Z" fill="rgba(255,255,255,0.35)"/>
+                        <path d="M -44 0 L -34 0 L -34 10 L -44 10 Z" fill="rgba(255,255,255,0.35)"/>
+                        <path d="M 44 0 L 34 0 L 34 -10 L 44 -10 Z" fill="rgba(255,255,255,0.35)"/>
+                      </g>
+                    </g>
+                  </svg>
+                </div>
+                <div class="diag-hint">Click any box → tooltip shows 5 real examples for that stage.</div>
+              </div>
+            </div>
+
+            <div id="ksssDiagTip" class="diag-tip" aria-hidden="true"></div>
+            <button id="ksssDiagTipClose" class="diag-tip close" style="display:none; position:fixed; z-index:5001;">Close</button>
+          `;
+
+          const tooltip = root.querySelector('#ksssDiagTip');
+
+          const examples = {
+            INPUT: ['Keyboard (typing)', 'Mouse (click/drag)', 'Scanner (barcodes)', 'Mic (voice)', 'Camera (photos)'],
+            PROCESS: ['CPU executing instructions', 'ALU doing arithmetic', 'Control unit directing tasks', 'Sorting/searching data', 'Decision-making logic'],
+            OUTPUT: ['Monitor (text/images)', 'Printer (paper copy)', 'Speaker (sound)', 'Projector (presentation)', 'LED screen/display'],
+            STORAGE: ['RAM (temporary work)', 'Hard disk/SSD (files)', 'USB drive (transfer)', 'Cloud (sync online)', 'ROM/firmware (fixed instructions)']
+          };
+
+          let tipShown = false;
+
+          const showTip = (stage, anchor) => {
+            const list = examples[stage] || [];
+            const html = `
+              <div class="row">
+                <h4>🧠 ${stage}</h4>
+                <button class="close" type="button" id="ksssDiagTipCloseBtn">✖</button>
+              </div>
+              <p><b>5 examples:</b><br/>${list.map(x=>`• ${x}`).join('<br/>')}</p>
+            `;
+            tooltip.innerHTML = html;
+            tooltip.classList.add('show');
+            tooltip.setAttribute('aria-hidden', 'false');
+            const r = anchor.getBoundingClientRect();
+            tooltip.style.left = (r.left + r.width/2) + 'px';
+            tooltip.style.top = (r.top) + 'px';
+            tipShown = true;
+            const closeBtn = tooltip.querySelector('#ksssDiagTipCloseBtn');
+            if (closeBtn) closeBtn.onclick = () => hideTip();
+          };
+          const hideTip = () => {
+            tooltip.classList.remove('show');
+            tooltip.setAttribute('aria-hidden', 'true');
+            tipShown = false;
+          };
+
+          // Clicking boxes
+          root.querySelectorAll('[data-stage]').forEach(box => {
+            box.addEventListener('click', (evt) => {
+              evt.stopPropagation();
+              const stage = box.getAttribute('data-stage');
+              showTip(stage, box);
+
+              if (stage === 'PROCESS') {
+                // animate rotating gear icon
+                const gear = root.querySelector('#gearSpin');
+                if (gear) {
+                  let angle = 0;
+                  gear.style.transition = 'transform 80ms linear';
+                  const start = () => {
+                    angle = (angle + 20) % 360;
+                    gear.style.transform = `rotate(${angle}deg)`;
+                  };
+                  // quick burst
+                  let i = 0;
+                  const id = setInterval(() => {
+                    start();
+                    i++;
+                    if (i >= 10) clearInterval(id);
+                  }, 40);
+                }
+              }
+            });
+          });
+
+          root.addEventListener('click', () => {
+            // reset/replay
+            hideTip();
+            // restart dash by forcing reflow
+            const svg = root.querySelector('svg');
+            if (svg) svg.style.filter = 'brightness(1)';
+          });
+
+          DIAGRAMS._ui.fadeIn(root);
+
+          // Hide tooltip when scrolling/touching outside
+          window.addEventListener('scroll', hideTip, { passive: true });
+        },
++
+
+        // =====================================================
+        // Diagram 2 — Characteristics (Chapter 1)
+        // =====================================================
+        chapter1-characteristics: (el) => {
+
+          const root = document.createElement('div');
+          root.className = 'diag-root';
+          el.innerHTML = '';
+          el.appendChild(root);
+          DIAGRAMS._ui.ensureBaseStyles();
+
+          const items = [
+            { key: 'speed', emoji: '⚡', name: 'Speed', tag: 'Very fast processing',
+              grad: 'linear-gradient(135deg, rgba(21,101,192,0.95) 0%, rgba(255,235,59,0.85) 100%)',
+              desc: 'Computers perform millions of calculations in a very short time. This helps solve problems quickly, especially when the data set is large. Speed makes real-time tasks possible.',
+              example: 'Video rendering and fast game graphics.',
+              nepal: 'In computer labs, fast processing helps learning software run smoothly.'
+            },
+            { key: 'accuracy', emoji: '🎯', name: 'Accuracy', tag: 'High correctness',
+              grad: 'linear-gradient(135deg, rgba(124,77,255,0.95) 0%, rgba(21,101,192,0.75) 100%)',
+              desc: 'Computers give accurate results when input and instructions are correct. They reduce human mistakes in calculations. Most errors come from wrong data or wrong steps in a program.',
+              example: 'Banking calculations and exam result processing.',
+              nepal: 'Schools use computers to compute marks and grades accurately.'
+            },
+            { key: 'diligence', emoji: '💪', name: 'Diligence', tag: 'Works continuously',
+              grad: 'linear-gradient(135deg, rgba(0,137,123,0.95) 0%, rgba(46,125,50,0.85) 100%)',
+              desc: 'Computers do not get tired and can work for long hours. They keep the same performance without fatigue. This makes them suitable for tasks that run all day.',
+              example: 'Traffic monitoring and surveillance systems running 24/7.',
+              nepal: 'Attendance systems can run continuously during events.'
+            },
+            { key: 'versatility', emoji: '🌐', name: 'Versatility', tag: 'Many types of tasks',
+              grad: 'linear-gradient(135deg, rgba(21,101,192,0.95) 0%, rgba(40,53,147,0.85) 100%)',
+              desc: 'Computers can perform many different tasks by changing programs. They can work with text, images, audio, and video. This versatility makes computers useful in almost every field.',
+              example: 'Using one device for study, music, and video editing.',
+              nepal: 'Students use computers for assignments, presentations, and online learning.'
+            },
+            { key: 'storage', emoji: '💾', name: 'Storage', tag: 'Saves huge data',
+              grad: 'linear-gradient(135deg, rgba(230,81,0,0.95) 0%, rgba(255,235,59,0.80) 100%)',
+              desc: 'Computers store enormous amounts of data in small physical space. Stored data can be used again later. This helps keep records, notes, and files organized.',
+              example: 'Photos, documents, and backups on a hard disk or cloud.',
+              nepal: 'Students store homework files and download notes for revision.'
+            },
+            { key: 'automation', emoji: '🤖', name: 'Automation', tag: 'Runs without manual effort',
+              grad: 'linear-gradient(135deg, rgba(46,125,50,0.95) 0%, rgba(21,101,192,0.80) 100%)',
+              desc: 'Once a computer is programmed, it can execute tasks automatically. This saves time and effort for repetitive work. Automation enables reliable repeated processing.',
+              example: 'Automatic email sorting and computer-based billing.',
+              nepal: 'Offices use software to automate reports and daily data processing.'
+            }
+          ];
+
+          const styleId = 'ksss-diag2-hex-css';
+          if (!document.getElementById(styleId)) {
+            const s = document.createElement('style');
+            s.id = styleId;
+            s.textContent = `
+              .ksss-diag2-hex-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; margin-top:12px;}
+              @media (max-width:767px){ .ksss-diag2-hex-grid{grid-template-columns:repeat(2, minmax(0,1fr));} }
+              .ksss-diag2-hex{cursor:pointer; padding:14px 10px; text-align:center; transform:scale(1); transition:transform .15s ease, filter .15s ease; border:1px solid rgba(255,255,255,0.18); border-radius:14px; clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%);}
+              .ksss-diag2-hex:hover{transform:scale(1.08); filter:brightness(1.05);}
+              .ksss-diag2-hex .emoji{font-size:36px; line-height:1;}
+              .ksss-diag2-hex .name{margin-top:8px; font-weight:900; font-family:Poppins, sans-serif; font-size:14px; color:rgba(255,255,255,0.98);}
+              .ksss-diag2-hex .tag{margin-top:4px; font-size:11px; font-weight:800; color:rgba(255,255,255,0.92);}
+            `;
+            document.head.appendChild(s);
+          }
+
+          root.innerHTML = `
+            <div class="diag-header">🖼️ Characteristics — click any hexagon to learn more</div>
+            <div class="diag-hint">Hover for quick look · Tap a hex for full details</div>
+            <div class="ksss-diag2-hex-grid" role="list" aria-label="Computer characteristics grid">
+              ${items.map(it => `
+                <div class="ksss-diag2-hex" role="listitem" tabindex="0" data-key="${it.key}" style="background:${it.grad};">
+                  <div class="emoji">${it.emoji}</div>
+                  <div class="name">${it.name}</div>
+                  <div class="tag">${it.tag}</div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+
+          const tooltip = root.querySelector('#ksssDiagTip') || document.getElementById('ksssDiagTip');
+          const getTipHtml = (it) => `
+            <div class="row">
+              <h4>🧠 ${it.name}</h4>
+              <button class="close" type="button" id="ksssDiagTipCloseBtn">✖</button>
+            </div>
+            <p>${it.desc}</p>
+            <p style="margin-top:10px;"><b style="color:var(--accent);">• Nepal example:</b> ${it.nepal}</p>
+          `;
+          const hide = () => {
+            if (!tooltip) return;
+            tooltip.classList.remove('show');
+            tooltip.setAttribute('aria-hidden','true');
+          };
+          const show = (it, anchor) => {
+            if (!tooltip) return;
+            tooltip.innerHTML = getTipHtml(it);
+            tooltip.classList.add('show');
+            tooltip.setAttribute('aria-hidden','false');
+            const r = anchor.getBoundingClientRect();
+            tooltip.style.left = (r.left + r.width/2) + 'px';
+            tooltip.style.top = r.top + 'px';
+            const btn = tooltip.querySelector('#ksssDiagTipCloseBtn');
+            if (btn) btn.onclick = hide;
+          };
+
+          root.querySelectorAll('.ksss-diag2-hex').forEach(hex => {
+            const key = hex.dataset.key;
+            const it = items.find(x => x.key === key);
+            if (!it) return;
+            const handler = (e) => {
+              e.stopPropagation();
+              show(it, hex);
+            };
+            hex.addEventListener('click', handler);
+            hex.addEventListener('mouseenter', (e) => show(it, hex));
+            hex.addEventListener('mouseleave', hide);
+            hex.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(it, hex); }
+            });
+          });
+
+          el.addEventListener('click', (e) => {
+            const t = e.target;
+            if (!t.closest || !t.closest('.ksss-diag2-hex')) hide();
+          });
+
+          DIAGRAMS._ui.fadeIn(root);
+        },
+
+        // =====================================================
+        // Diagram 3 — Data vs Information (Chapter 1)
+        // =====================================================
+        chapter1-data-info: (el) => {
+          const root = document.createElement('div');
+          root.className = 'diag-root';
+          el.innerHTML = '';
+          el.appendChild(root);
+          DIAGRAMS._ui.ensureBaseStyles();
+
+          const styleId = 'ksss-diag3-data-info-css';
+          if (!document.getElementById(styleId)) {
+            const s = document.createElement('style');
+            s.id = styleId;
+            s.textContent = `
+              .ksss-diag3-wrap{position:relative;}
+              .ksss-diag3-stageRow{display:flex; justify-content:center; gap:14px; align-items:center; flex-wrap:wrap; margin-top:12px;}
+              @media (max-width:767px){ .ksss-diag3-stageRow{flex-direction:column; align-items:stretch;} }
+              .ksss-diag3-box{min-width:240px; background:rgba(232,240,254,0.55); border:1px solid var(--border); border-radius:14px; padding:14px; position:relative;}
+              .ksss-diag3-box.green{background:rgba(46,125,50,0.12); border-color:rgba(46,125,50,0.20);}
+              .ksss-diag3-labelTop{position:absolute; top:-10px; left:12px; padding:6px 10px; border-radius:999px; font-size:12px; font-weight:900; border:1px solid rgba(224,231,255,0.9); background:rgba(26,35,126,0.08); color:var(--text-muted);}
+              .ksss-diag3-title{font-family:Poppins; font-weight:900; color:var(--primary);}
+              .ksss-diag3-title.green{color:var(--success);} 
+              .ksss-diag3-scatter{position:relative; height:120px; margin-top:8px;}
+              .ksss-diag3-scatter .chip{position:absolute; transform:translate(-50%,-50%); font-weight:900;}
+              .ksss-diag3-processor{display:flex; flex-direction:column; align-items:center; gap:10px; min-width:240px;}
+              .ksss-diag3-gearSlot{width:54px; height:54px; border-radius:16px; display:grid; place-items:center; background:linear-gradient(135deg, rgba(21,101,192,0.14), rgba(232,240,254,0.55)); border:1px solid rgba(21,101,192,0.18);}
+              .ksss-diag3-gear{font-size:26px; transform:rotate(0deg); transition:transform 60ms linear;}
+              .ksss-diag3-hint{margin-top:10px; text-align:center; color:var(--text-muted); font-weight:900; font-size:12px;}
+            `;
+            document.head.appendChild(s);
+          }
+
+          const rawBits = [
+            { t: '85', x: 34, y: 40, bg: 'rgba(255,235,59,0.25)', br: 'rgba(255,235,59,0.45)' },
+            { t: '72', x: 70, y: 25, bg: 'rgba(21,101,192,0.12)', br: 'rgba(21,101,192,0.18)' },
+            { t: '91', x: 105, y: 55, bg: 'rgba(0,137,123,0.12)', br: 'rgba(0,137,123,0.18)' },
+            { t: 'Amrit', x: 70, y: 85, bg: 'rgba(40,53,147,0.10)', br: 'rgba(40,53,147,0.18)' },
+            { t: '8A', x: 30, y: 90, bg: 'rgba(232,240,254,0.75)', br: 'rgba(224,231,255,0.9)' }
+          ];
+
+          root.innerHTML = `
+            <div class="diag-header">🖼️ Data vs Information — click anywhere to learn more</div>
+            <div class="diag-hint">Click anywhere to replay the flow</div>
+
+            <div class="ksss-diag3-wrap">
+              <div class="ksss-diag3-stageRow">
+                <div class="ksss-diag3-box">
+                  <div class="ksss-diag3-labelTop" style="background:rgba(26,35,126,0.08); border-color:var(--border);">Meaningless alone</div>
+                  <div class="ksss-diag3-title">RAW DATA</div>
+                  <div class="ksss-diag3-scatter" aria-label="Raw data scattered chips">
+                    ${rawBits.map(b => `<div class="chip" style="left:${b.x}%; top:${b.y}%; background:${b.bg}; border:1px solid ${b.br}; padding:8px 10px; border-radius:12px;">${b.t}</div>`).join('')}
+                  </div>
+                </div>
+
+                <div class="ksss-diag3-processor">
+                  <div style="font-size:12px; font-weight:900; color:var(--text-muted);">Input</div>
+                  <div class="ksss-diag3-gearSlot" aria-label="Processing">
+                    <div class="ksss-diag3-gear" id="ksssDiag3Gear">⚙️</div>
+                  </div>
+                  <div style="font-size:12px; font-weight:900; color:var(--text-muted);">Output</div>
+                  <div style="font-size:12px; font-weight:900; color:var(--text-muted);" id="ksssDiag3GearHint">Processing…</div>
+                </div>
+
+                <div class="ksss-diag3-box green">
+                  <div class="ksss-diag3-labelTop" style="background:rgba(46,125,50,0.10); border-color:rgba(46,125,50,0.25); color:var(--text-muted);">Meaningful and useful</div>
+                  <div class="ksss-diag3-title green">INFORMATION</div>
+                  <div style="margin-top:10px; padding:12px; border-radius:12px; background:rgba(255,255,255,0.45); border:1px solid rgba(224,231,255,0.7); font-weight:900; color:var(--text-primary);">
+                    <div>Amrit, Class 8A</div>
+                    <div style="margin-top:6px;">Average: <span id="ksssDiag3Avg">83%</span></div>
+                    <div style="margin-top:6px;">Grade: <span id="ksssDiag3Grade">B+</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ksss-diag3-hint">Click anywhere → resets and replays the animation</div>
+            </div>
+          `;
+
+          DIAGRAMS._ui.fadeIn(root);
+
+          const gear = root.querySelector('#ksssDiag3Gear');
+          const scatter = root.querySelector('.ksss-diag3-scatter');
+          let playing = false;
+
+          const animate = () => {
+            if (gear) {
+              let angle = 0;
+              gear.style.transition = 'transform 60ms linear';
+              let i = 0;
+              const id = setInterval(() => {
+                angle = (angle + 30) % 360;
+                gear.style.transform = `rotate(${angle}deg)`;
+                i++;
+                if (i >= 12) clearInterval(id);
+              }, 40);
+            }
+            if (scatter) {
+              scatter.style.transition = 'transform 220ms ease, opacity 220ms ease';
+              scatter.style.transform = 'translateY(4px)';
+              scatter.style.opacity = '0.65';
+              setTimeout(() => { scatter.style.transform = 'translateY(0)'; scatter.style.opacity = '1'; }, 260);
+            }
+          };
+
+          const replay = () => {
+            if (playing) return;
+            playing = true;
+            animate();
+            setTimeout(() => { playing = false; }, 650);
+          };
+
+          setTimeout(replay, 150);
+          root.addEventListener('click', (e) => { e.stopPropagation(); replay(); });
+
+          window.addEventListener('scroll', () => {
+            const tip = document.getElementById('ksssDiagTip');
+            if (tip) { tip.classList.remove('show'); tip.setAttribute('aria-hidden','true'); }
+          }, { passive:true });
+        },
+
+        // =====================================================
+        // Diagram 4 — History Timeline (Chapter 2)
+        // =====================================================
+        chapter2-history-timeline: (el) => {
+          const root=document.createElement('div');
+          root.className='diag-root';
+          el.innerHTML='';
+          el.appendChild(root);
+          DIAGRAMS._ui.ensureBaseStyles();
+
+          const styleId='ksss-diag4-css';
+          if(!document.getElementById(styleId)){
+            const s=document.createElement('style');
+            s.id=styleId;
+            s.textContent=`
+              .ksss-diag4-outer{overflow-x:auto; padding-bottom:8px;}
+              .ksss-diag4-card{margin-top:12px; background:rgba(255,255,255,0.65); border:1px solid var(--border); border-radius:14px; padding:14px; box-shadow:var(--shadow-card); transform:translateY(-6px); opacity:0; transition:all .18s ease;}
+              .ksss-diag4-card.show{transform:translateY(0); opacity:1;}
+              .ksss-diag4-event{cursor:pointer; transition:transform .12s ease;}
+              .ksss-diag4-event:hover{transform:scale(1.08);}
+              @media (max-width:767px){ .ksss-diag4-card{font-size:13px;} }
+            `;
+            document.head.appendChild(s);
+          }
+
+          const events=[
+            { name:'Abacus', year:'~3000 BC', x:110, y:120, color:'rgba(21,101,192,0.95)', inv:'Ancient societies', desc:'Abacus was an early tool that helped people calculate quickly using beads. It shows computation existed long before electricity.', sig:'It made arithmetic faster in early learning.' },
+            { name:'Pascaline', year:'1642', x:280, y:120, color:'rgba(124,77,255,0.95)', inv:'Blaise Pascal', desc:'The Pascaline used gears and wheels with a carry mechanism to assist addition and subtraction. It was one of the first practical mechanical calculators.', sig:'It reduced repetitive manual calculations.' },
+            { name:'Babbage', year:'1820s–1830s', x:450, y:120, color:'rgba(40,53,147,0.95)', inv:'Charles Babbage', desc:'Babbage designed engines to compute and print tables automatically. His designs influenced the idea that machines could follow step-by-step instructions.', sig:'It shaped programmability thinking.' },
+            { name:'Harvard Mark I', year:'1944', x:620, y:120, color:'rgba(230,81,0,0.95)', inv:'Howard Aiken & IBM', desc:'The Harvard Mark I used electromechanical systems and relays to automate calculation sequences. It was a bridge toward electronic computers.', sig:'It reduced human effort for long computations.' },
+            { name:'ENIAC', year:'1945', x:790, y:120, color:'rgba(0,137,123,0.85)', inv:'Eckert & Mauchly', desc:'ENIAC was one of the first general-purpose electronic computers. It used vacuum tubes to switch signals extremely fast.', sig:'It dramatically increased calculation speed.' },
+            { name:'UNIVAC + Stored Program', year:'1950s', x:960, y:120, color:'rgba(46,125,50,0.95)', inv:'Remington Rand & Von Neumann ideas', desc:'UNIVAC demonstrated practical value of electronic computers. The stored-program idea made computers flexible and universal.', sig:'It laid foundation for modern computing.' },
+            { name:'Computers reach Nepal', year:'1972 → Today', x:1130, y:120, color:'rgba(21,101,192,0.60)', inv:'Nepal adoption', desc:'Nepal adopted computers for statistics, education, banking, and administration. Like globally, adoption expanded from early labs to everyday life.', sig:'Computing became society-wide.' }
+          ];
+
+          root.innerHTML = `
+            <div class="diag-header">🖼️ History Timeline — click any point to learn more</div>
+            <div class="diag-hint">Scroll on mobile · Tap a point to open details</div>
+            <div class="ksss-diag4-outer">
+              <svg viewBox="0 0 1250 280" width="1250" height="auto" style="max-width:none; display:block;">
+                <style>
+                  .lineBase{stroke:rgba(26,35,126,0.25); stroke-width:6; stroke-linecap:round;}
+                  .eraLabel{font:900 14px Poppins, sans-serif; fill:rgba(26,35,126,0.85);}
+                </style>
+
+                <!-- era labels -->
+                <rect x="0" y="70" width="320" height="120" fill="rgba(21,101,192,1)" opacity="0.15"/>
+                <rect x="320" y="70" width="320" height="120" fill="rgba(124,77,255,1)" opacity="0.15"/>
+                <rect x="640" y="70" width="320" height="120" fill="rgba(230,81,0,1)" opacity="0.15"/>
+                <rect x="960" y="70" width="290" height="120" fill="rgba(46,125,50,1)" opacity="0.15"/>
+
+                <text class="eraLabel" x="160" y="105">Mechanical</text>
+                <text class="eraLabel" x="480" y="105">Early</text>
+                <text class="eraLabel" x="800" y="105">Electronic</text>
+                <text class="eraLabel" x="1100" y="105">Modern</text>
+
+                <line class="lineBase" x1="40" y1="150" x2="1200" y2="150"/>
+
+                ${events.map((ev,i)=>{
+                  const labelY = ev.y - 30;
+                  return `
+                    <g class="ksss-diag4-event" data-index="${i}" transform="translate(0,0)">
+                      <line x1="${ev.x}" y1="${ev.y}" x2="${ev.x}" y2="150" stroke="rgba(26,35,126,0.20)" stroke-width="3"/>
+                      <circle cx="${ev.x}" cy="${ev.y}" r="18" fill="${ev.color}" stroke="rgba(255,255,255,0.95)" stroke-width="4"/>
+                      <text x="${ev.x}" y="${labelY}" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="900" font-size="13" fill="rgba(26,35,126,0.85)">${ev.year}</text>
+                      <text x="${ev.x}" y="${ev.y+6}" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="900" font-size="12" fill="#fff">${ev.name.split(' ')[0]}</text>
+                    </g>
+                  `;
+                }).join('')}
+              </svg>
+
+              <div id="ksssDiag4Card" class="ksss-diag4-card" aria-live="polite"></div>
+            </div>
+          `;
+
+          const card=root.querySelector('#ksssDiag4Card');
+          const eventsByIndex=events;
+
+          const hideCard=()=>{ card.classList.remove('show'); };
+          const showCard=(ev)=>{
+            card.innerHTML=`
+              <div style="font-family:Poppins, sans-serif; font-weight:900; color:var(--primary); font-size:16px;">${ev.name} · ${ev.year}</div>
+              <div style="margin-top:6px; color:var(--text-muted); font-weight:900;">Source/Inventor: ${ev.inv}</div>
+              <div style="margin-top:10px; color:var(--text-primary); font-weight:800; line-height:1.5;">${ev.desc}</div>
+              <div style="margin-top:10px; color:var(--accent); font-weight:900;">Significance: ${ev.sig}</div>
+              <div style="margin-top:12px; display:flex; justify-content:flex-end;">
+                <button class="btn ghost" type="button" id="ksssDiag4Close">Close</button>
+              </div>
+            `;
+            card.classList.add('show');
+            const close=card.querySelector('#ksssDiag4Close');
+            if(close) close.onclick=()=>hideCard();
+          };
+
+          root.querySelectorAll('.ksss-diag4-event').forEach(g=>{
+            g.addEventListener('click',(e)=>{
+              e.stopPropagation();
+              const i=Number(g.dataset.index);
+              showCard(eventsByIndex[i]);
+            });
+          });
+
+          DIAGRAMS._ui.fadeIn(root);
+        },
+
+        // =====================================================
+        // Diagram 5 — Generations (Chapter 3)
+        // =====================================================
+        chapter3-generations-cards: (el) => {
+          const root=document.createElement('div');
+          root.className='diag-root';
+          el.innerHTML=''; el.appendChild(root);
+          DIAGRAMS._ui.ensureBaseStyles();
+
+          const styleId='ksss-diag5-css';
+          if(!document.getElementById(styleId)){
+            const s=document.createElement('style');
+            s.id=styleId;
+            s.textContent=`
+              .ksss-diag5-scroll{overflow-x:auto; padding-bottom:10px;}
+              .ksss-diag5-row{display:flex; gap:12px; align-items:stretch; min-width:max-content;}
+              .ksss-diag5-card{width:220px; border-radius:14px; border:1px solid var(--border); box-shadow:var(--shadow-card); padding:14px; color:rgba(255,255,255,0.98); cursor:pointer; transition:transform .15s ease, filter .15s ease;}
+              .ksss-diag5-card:hover{transform:translateY(-3px); filter:brightness(1.05);}
+              .ksss-diag5-card h3{font-family:Poppins; font-weight:900; font-size:16px; margin-top:6px;}
+              .ksss-diag5-card .sub{font-size:12px; font-weight:900; opacity:0.95; margin-top:4px;}
+              .ksss-diag5-card table{margin-top:12px; width:100%; border-collapse:collapse; font-size:12px; font-weight:900; color:rgba(255,255,255,0.96);}
+              .ksss-diag5-card td{padding:6px 0; vertical-align:top;}
+              .ksss-diag5-card td:first-child{opacity:0.92; width:40%;}
+              .ksss-diag5-table-wrap{margin-top:16px;}
+              .ksss-diag5-table{width:100%; border-collapse:collapse; border:1px solid var(--border); border-radius:14px; overflow:hidden;}
+              .ksss-diag5-table th, .ksss-diag5-table td{border-bottom:1px solid rgba(224,231,255,0.6); padding:10px 10px; font-weight:900; font-size:13px;}
+              .ksss-diag5-table th{background:rgba(26,35,126,0.12); cursor:pointer; text-align:left; color:var(--primary);}
+              .ksss-diag5-table td{color:var(--text-primary); background:rgba(232,240,254,0.20);} 
+              .ksss-diag5-table tr:last-child td{border-bottom:none;}
+              .ksss-diag5-accordion{display:none;}
+              @media (max-width:767px){
+                .ksss-diag5-scroll{display:none;}
+                .ksss-diag5-accordion{display:block;}
+                .ksss-diag5-accItem{border:1px solid var(--border); border-radius:14px; margin-top:10px; overflow:hidden; background:rgba(232,240,254,0.18)}
+                .ksss-diag5-accHead{padding:12px 14px; display:flex; justify-content:space-between; align-items:center; cursor:pointer;}
+                .ksss-diag5-accBody{display:none; padding:0 14px 14px 14px;}
+              }
+            `;
+            document.head.appendChild(s);
+          }
+
+          const gens=[
+            { id:1, title:'1st Generation', sub:'1946 – 1956', bg:'#455a64', icon:'💡',
+              rows:[['Component','Vacuum Tube'],['Language','Machine Language'],['Size','Room-sized'],['Speed','Thousands ops/sec'],['Example','ENIAC, UNIVAC']],
+              comp:'Vacuum Tube', lang:'Machine Language', size:'Room-sized', speed:'Thousands ops/sec', example:'ENIAC, UNIVAC'
+            },
+            { id:2, title:'2nd Generation', sub:'1956 – 1963', bg:'#3949ab', icon:'⚡',
+              rows:[['Component','Transistor'],['Language','Assembly Language'],['Size','Cupboard-sized'],['Speed','Millions ops/sec'],['Example','IBM 1401']],
+              comp:'Transistor', lang:'Assembly Language', size:'Cupboard-sized', speed:'Millions ops/sec', example:'IBM 1401'
+            },
+            { id:3, title:'3rd Generation', sub:'1964 – 1971', bg:'#00796b', icon:'🔲',
+              rows:[['Component','Integrated Circuit'],['Language','High-level (COBOL/FORTRAN)'],['Size','Desk-sized'],['Speed','Billions ops/sec'],['Example','IBM 360']],
+              comp:'Integrated Circuit', lang:'High-level (COBOL/FORTRAN)', size:'Desk-sized', speed:'Billions ops/sec', example:'IBM 360'
+            },
+            { id:4, title:'4th Generation', sub:'1971 – 1980s', bg:'#6a1b9a', icon:'💻',
+              rows:[['Component','Microprocessor (VLSI)'],['Language','GUI + High-level'],['Size','Desktop/Laptop'],['Speed','Trillions ops/sec'],['Example','Intel PC']],
+              comp:'Microprocessor (VLSI)', lang:'GUI + High-level', size:'Desktop/Laptop', speed:'Trillions ops/sec', example:'Intel PC'
+            },
+            { id:5, title:'5th Generation', sub:'1980s – Today', bg:'#1a237e', icon:'🤖',
+              rows:[['Component','ULSI + AI'],['Language','Natural Language'],['Size','Any device'],['Speed','Beyond measure'],['Example','AI Assistants, Robots']],
+              comp:'ULSI + AI', lang:'Natural Language', size:'Any device', speed:'Beyond measure', example:'AI Assistants, Robots'
+            }
+          ];
+
+          root.innerHTML=`
+            <div class="diag-header">🖼️ Generations of Computer — click any card to learn more</div>
+            <div class="diag-hint">Scroll on mobile · Tap-to-expand</div>
+
+            <div class="ksss-diag5-scroll">
+              <div class="ksss-diag5-row">
+                ${gens.map(g=>`
+                  <div class="ksss-diag5-card" style="background:${g.bg};" data-gen="${g.id}">
+                    <div style="font-size:28px;">${g.icon}</div>
+                    <h3>${g.title}</h3>
+                    <div class="sub">${g.sub}</div>
+                    <table>
+                      ${g.rows.map(r=>`<tr><td>${r[0]}</td><td style="text-align:left;">${r[1]}</td></tr>`).join('')}
+                    </table>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="ksss-diag5-accordion">
+              ${gens.map(g=>`
+                <div class="ksss-diag5-accItem">
+                  <div class="ksss-diag5-accHead" data-gen="${g.id}" style="background:${g.bg}; color:white;">
+                    <div style="font-weight:900; font-family:Poppins, sans-serif;">${g.icon} ${g.title}</div>
+                    <div style="font-weight:900;">▾</div>
+                  </div>
+                  <div class="ksss-diag5-accBody">
+                    <div style="font-weight:900; color:var(--text-muted); margin-top:6px;">${g.sub}</div>
+                    <table style="width:100%; border-collapse:collapse; margin-top:10px; font-size:12px; font-weight:900;">
+                      ${g.rows.map(r=>`<tr><td style="padding:6px 0; opacity:.9;">${r[0]}</td><td style="padding:6px 0; text-align:left;">${r[1]}</td></tr>`).join('')}
+                    </table>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="ksss-diag5-table-wrap">
+              <div style="font-family:Poppins, sans-serif; font-weight:900; color:var(--primary); margin-top:6px;">Comparison Table (sortable)</div>
+              <table class="ksss-diag5-table" id="ksssDiag5Table">
+                <thead>
+                  <tr>
+                    <th data-key="id">Generation</th>
+                    <th data-key="comp">Component</th>
+                    <th data-key="lang">Language</th>
+                    <th data-key="size">Size</th>
+                    <th data-key="speed">Speed</th>
+                    <th data-key="example">Example</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${gens.map(g=>`
+                    <tr data-genrow="${g.id}">
+                      <td>${g.id}th</td>
+                      <td>${g.comp}</td>
+                      <td>${g.lang}</td>
+                      <td>${g.size}</td>
+                      <td>${g.speed}</td>
+                      <td>${g.example}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+
+          // sort table
+          const table=root.querySelector('#ksssDiag5Table');
+          const tbody=table.querySelector('tbody');
+          const headers=table.querySelectorAll('th');
+          let dir=1;
+
+          const renderRows=(arr)=>{
+            tbody.innerHTML=arr.map(g=>`
+              <tr data-genrow="${g.id}">
+                <td>${g.id}th</td>
+                <td>${g.comp}</td>
+                <td>${g.lang}</td>
+                <td>${g.size}</td>
+                <td>${g.speed}</td>
+                <td>${g.example}</td>
+              </tr>
+            `).join('');
+          };
+
+          headers.forEach(h=>{
+            h.addEventListener('click', ()=>{
+              const key=h.dataset.key;
+              const arr=[...gens];
+              arr.sort((a,b)=>{
+                const av=(a[key]||''); const bv=(b[key]||'');
+                return String(av).localeCompare(String(bv)) * dir;
+              });
+              dir*=-1;
+              renderRows(arr);
+            });
+          });
+
+          // popup using diag tip
+          const tooltip=document.getElementById('ksssDiagTip');
+          const hide=()=>{ if(tooltip){tooltip.classList.remove('show'); tooltip.setAttribute('aria-hidden','true');} };
+          const showGen=(g, anchor)=>{
+            if(!tooltip) return;
+            tooltip.innerHTML=`
+              <div class="row">
+                <h4>🧠 ${g.title}</h4>
+                <button class="close" type="button" id="ksssDiagTipCloseBtn">✖</button>
+              </div>
+              <p>Component: <b>${g.comp}</b> · Speed: <b>${g.speed}</b></p>
+              <p style="margin-top:8px;">Example: <b>${g.example}</b></p>
+              <p style="margin-top:6px;">Nepal: Students experience faster, smaller computers through modern devices in schools.</p>
+            `;
+            tooltip.classList.add('show');
+            tooltip.setAttribute('aria-hidden','false');
+            const r=anchor.getBoundingClientRect();
+            tooltip.style.left=(r.left + r.width/2)+'px';
+            tooltip.style.top=r.top+'px';
+            const btn=tooltip.querySelector('#ksssDiagTipCloseBtn');
+            if(btn) btn.onclick=hide;
+          };
+
+          root.querySelectorAll('.ksss-diag5-card').forEach(card=>{
+            card.addEventListener('click',(e)=>{
+              e.stopPropagation();
+              const id=Number(card.dataset.gen);
+              const g=gens.find(x=>x.id===id);
+              if(g) showGen(g, card);
+            });
+          });
+
+          // mobile accordion toggle
+          root.querySelectorAll('.ksss-diag5-accHead').forEach(head=>{
+            head.addEventListener('click',()=>{
+              const item=head.parentElement;
+              const body=item.querySelector('.ksss-diag5-accBody');
+              const open=body.style.display==='block';
+              body.style.display=open?'none':'block';
+            });
+          });
+
+          DIAGRAMS._ui.fadeIn(root);
+        },
+
+        // =====================================================
+        // Diagram 6 — Classification Tree (Chapter 4)
+        // =====================================================
+        chapter4-classification-tree: (el) => {
+          const root=document.createElement('div');
+          root.className='diag-root';
+          el.innerHTML=''; el.appendChild(root);
+          DIAGRAMS._ui.ensureBaseStyles();
+
+          const nodes={
+            center:{x:450,y:250,r:45,label:'COMPUTER',color:'rgba(26,35,126,1)',sub:'Central idea'},
+            analog:{x:180,y:180,r:30,label:'Analog',color:'rgba(21,101,192,1)',sub:'Uses continuous signals (e.g., measurements).'},
+            digital:{x:180,y:250,r:30,label:'Digital',color:'rgba(124,77,255,1)',sub:'Uses discrete numbers (0/1).'},
+            hybrid:{x:180,y:320,r:30,label:'Hybrid',color:'rgba(0,137,123,1)',sub:'Combines analog + digital for best of both.'},
+            super:{x:780,y:170,r:30,label:'Super',color:'rgba(198,40,40,1)',sub:'Very high performance for complex tasks.'},
+            mainframe:{x:820,y:250,r:30,label:'Mainframe',color:'rgba(230,81,0,1)',sub:'Handles large-scale processing for organizations.'},
+            mini:{x:800,y:320,r:30,label:'Mini',color:'rgba(46,125,50,1)',sub:'Medium-sized systems for institutions.'},
+            micro:{x:760,y:380,r:30,label:'Micro',color:'rgba(21,101,192,1)',sub:'Small computers like desktops, laptops, phones.'}
+          };
+
+          const lines=[
+            {x1:450,y1:250,x2:180,y2:180,key:'analog'},
+            {x1:450,y1:250,x2:180,y2:250,key:'digital'},
+            {x1:450,y1:250,x2:180,y2:320,key:'hybrid'},
+            {x1:450,y1:250,x2:780,y2:170,key:'super'},
+            {x1:450,y1:250,x2:820,y2:250,key:'mainframe'},
+            {x1:450,y1:250,x2:800,y2:320,key:'mini'},
+            {x1:450,y1:250,x2:760,y2:380,key:'micro'},
+          ];
+
+          root.innerHTML=`
+            <div class="diag-header">🖼️ Classification Tree — click any node to learn more</div>
+            <div class="diag-hint">Mind map draws in · Tap a node for definition</div>
+
+            <div style="overflow-x:auto;">
+              <svg viewBox="0 0 900 500" width="900" height="auto" aria-label="Classification mind map">
+                <style>
+                  .k6-line{fill:none; stroke:rgba(26,35,126,0.35); stroke-width:4; stroke-linecap:round; opacity:0;}
+                  .k6-node{stroke:rgba(255,255,255,0.9); stroke-width:4; cursor:pointer;}
+                  .k6-text{font-family:Poppins, sans-serif; font-weight:900; fill:rgba(26,35,126,0.92);}
+                </style>
+
+                ${lines.map((l,idx)=>`<path class="k6-line" id="k6L${idx}" d="M ${l.x1} ${l.y1} L ${l.x2} ${l.y2}"/>`).join('')}
+
+                <circle cx="${nodes.center.x}" cy="${nodes.center.y}" r="${nodes.center.r}" fill="${nodes.center.color}" class="k6-node" data-node="center"/>
+                <text x="${nodes.center.x}" y="${nodes.center.y+6}" text-anchor="middle" class="k6-text" style="fill:white;">${nodes.center.label}</text>
+
+                <text x="140" y="120" class="k6-text" style="font-size:14px;">By Working Mechanism</text>
+                <circle cx="${nodes.analog.x}" cy="${nodes.analog.y}" r="${nodes.analog.r}" fill="${nodes.analog.color}" class="k6-node" data-node="analog"/>
+                <text x="${nodes.analog.x}" y="${nodes.analog.y+5}" text-anchor="middle" class="k6-text" style="fill:white;">Analog</text>
+
+                <circle cx="${nodes.digital.x}" cy="${nodes.digital.y}" r="${nodes.digital.r}" fill="${nodes.digital.color}" class="k6-node" data-node="digital"/>
+                <text x="${nodes.digital.x}" y="${nodes.digital.y+5}" text-anchor="middle" class="k6-text" style="fill:white;">Digital</text>
+
+                <circle cx="${nodes.hybrid.x}" cy="${nodes.hybrid.y}" r="${nodes.hybrid.r}" fill="${nodes.hybrid.color}" class="k6-node" data-node="hybrid"/>
+                <text x="${nodes.hybrid.x}" y="${nodes.hybrid.y+5}" text-anchor="middle" class="k6-text" style="fill:white;">Hybrid</text>
+
+                <text x="720" y="120" class="k6-text" style="font-size:14px;">By Size</text>
+                <circle cx="${nodes.super.x}" cy="${nodes.super.y}" r="${nodes.super.r}" fill="${nodes.super.color}" class="k6-node" data-node="super"/>
+                <text x="${nodes.super.x}" y="${nodes.super.y+5}" text-anchor="middle" class="k6-text" style="fill:white;">Super</text>
+
+                <circle cx="${nodes.mainframe.x}" cy="${nodes.mainframe.y}" r="${nodes.mainframe.r}" fill="${nodes.mainframe.color}" class="k6-node" data-node="mainframe"/>
+                <text x="${nodes.mainframe.x}" y="${nodes.mainframe.y+5}" text-anchor="middle" class="k6-text" style="fill:white;">Main</text>
+
+                <circle cx="${nodes.mini.x}" cy="${nodes.mini.y}" r="${nodes.mini.r}" fill="${nodes.mini.color}" class="k6-node" data-node="mini"/>
+                <text x="${nodes.mini.x}" y="${nodes.mini.y+5}" text-anchor="middle" class="k6-text" style="fill:white;">Mini</text>
+
+                <circle cx="${nodes.micro.x}" cy="${nodes.micro.y}" r="${nodes.micro.r}" fill="${nodes.micro.color}" class="k6-node" data-node="micro"/>
+                <text x="${nodes.micro.x}" y="${nodes.micro.y+5}" text-anchor="middle" class="k6-text" style="fill:white;">Micro</text>
+              </svg>
+            </div>
+          `;
+
+          // animate line draw-in
+          const paths=root.querySelectorAll('.k6-line');
+          paths.forEach((p,idx)=>{
+            const len=p.getTotalLength? p.getTotalLength():200;
+            p.style.strokeDasharray=len;
+            p.style.strokeDashoffset=len;
+            p.style.opacity='1';
+            p.style.transition=`stroke-dashoffset 0.6s ease ${idx*160}ms, opacity .2s ease ${idx*160}ms`;
+            requestAnimationFrame(()=>{ p.style.strokeDashoffset='0'; });
+          });
+
+          const tooltip=document.getElementById('ksssDiagTip');
+          const hide=()=>{ if(tooltip){tooltip.classList.remove('show'); tooltip.setAttribute('aria-hidden','true');} };
+          const show=(key,anchor)=>{
+            const n=nodes[key];
+            if(!tooltip || !n) return;
+            tooltip.innerHTML=`
+              <div class="row">
+                <h4>🧠 ${n.label}</h4>
+                <button class="close" type="button" id="ksssDiagTipCloseBtn">✖</button>
+              </div>
+              <p>${n.sub}</p>
+              <p style="margin-top:10px;">Nepal example: In schools and homes, you mainly use digital computers (tablets/PCs/phones).</p>
+            `;
+            tooltip.classList.add('show');
+            tooltip.setAttribute('aria-hidden','false');
+            const r=anchor.getBoundingClientRect();
+            tooltip.style.left=(r.left+r.width/2)+'px';
+            tooltip.style.top=r.top+'px';
+            const btn=tooltip.querySelector('#ksssDiagTipCloseBtn');
+            if(btn) btn.onclick=hide;
+          };
+
+          root.querySelectorAll('[data-node]').forEach(node=>{
+            node.addEventListener('click',(e)=>{
+              e.stopPropagation();
+              const key=node.dataset.node;
+              show(key,node);
+            });
+          });
+
+          root.addEventListener('click',(e)=>{ if(e.target.closest && !e.target.closest('[data-node]')) hide(); });
+          DIAGRAMS._ui.fadeIn(root);
+        },
+
+        // =====================================================
+        // Diagram 7 — Hardware & Software Map (Chapter 5)
+        // =====================================================
+        chapter5-hw-sw-map: (el) => {
+          const root=document.createElement('div');
+          root.className='diag-root';
+          el.innerHTML=''; el.appendChild(root);
+          DIAGRAMS._ui.ensureBaseStyles();
+
+          const hw=[
+            {k:'HARDWARE', x:160,y:60,color:'rgba(26,35,126,1)', emoji:'⚙️', def:'Hardware are the physical parts of a computer system.', ex:'CPU, RAM, storage.'},
+            {k:'Internal Hardware', x:160,y:150,color:'rgba(21,101,192,0.95)', emoji:'🧩', def:'Internal hardware is inside the computer case.', ex:'CPU, RAM, ROM, motherboard, HDD.'},
+            {k:'CPU', x:320,y:150,color:'rgba(21,101,192,0.95)', emoji:'🧠', def:'CPU is the brain that executes instructions.', ex:'ALU, CU, MU work together.'},
+            {k:'RAM', x:480,y:120,color:'rgba(124,77,255,0.95)', emoji:'💾', def:'RAM stores data temporarily for fast access.', ex:'Helps programs run quickly.'},
+            {k:'ROM', x:480,y:200,color:'rgba(0,137,123,0.95)', emoji:'🧷', def:'ROM holds firmware/boot instructions.', ex:'Starts the computer.'},
+            {k:'Motherboard', x:640,y:150,color:'rgba(230,81,0,0.95)', emoji:'🧬', def:'Motherboard connects all components.', ex:'Main communication board.'},
+            {k:'HDD', x:760,y:150,color:'rgba(46,125,50,0.95)', emoji:'🗄️', def:'HDD/SSD stores data long-term.', ex:'Files and programs remain here.'},
+            {k:'External Hardware', x:160,y:260,color:'rgba(124,77,255,0.95)', emoji:'🌍', def:'External hardware connects from outside.', ex:'Input, output, and storage devices.'},
+            {k:'Input', x:320,y:300,color:'rgba(21,101,192,0.95)', emoji:'⌨️', def:'Input devices send data to the computer.', ex:'Keyboard, mouse, camera, microphone.'},
+            {k:'Output', x:520,y:300,color:'rgba(230,81,0,0.95)', emoji:'🖥️', def:'Output devices show results to users.', ex:'Monitor, printer, speaker, projector.'},
+            {k:'Storage', x:720,y:300,color:'rgba(46,125,50,0.95)', emoji:'💾', def:'Storage external devices save or transfer data.', ex:'USB, CDs, cloud drives.'}
+          ];
+
+          const sw=[
+            {k:'SOFTWARE', x:160,y:60,color:'rgba(26,35,126,1)', emoji:'💾', def:'Software are programs and instructions.', ex:'They tell hardware what to do.'},
+            {k:'System Software', x:160,y:170,color:'rgba(21,101,192,0.95)', emoji:'🧠', def:'System software manages computer resources.', ex:'OS, utilities, language processors.'},
+            {k:'OS', x:320,y:150,color:'rgba(21,101,192,0.95)', emoji:'🖥️', def:'OS controls hardware and provides interface.', ex:'Manages files and programs.'},
+            {k:'Language Processor', x:480,y:170,color:'rgba(124,77,255,0.95)', emoji:'🧮', def:'Language processors translate code into machine instructions.', ex:'Compiler/Interpreter.'},
+            {k:'Utility', x:640,y:170,color:'rgba(0,137,123,0.95)', emoji:'🛠️', def:'Utilities help maintenance and performance.', ex:'Disk tools, antivirus.'},
+            {k:'Application Software', x:160,y:260,color:'rgba(124,77,255,0.95)', emoji:'📦', def:'Applications solve user needs.', ex:'General/special apps.'},
+            {k:'General', x:320,y:300,color:'rgba(21,101,192,0.95)', emoji:'🌐', def:'General apps are for broad users.', ex:'Browsers, word processors.'},
+            {k:'Special', x:520,y:300,color:'rgba(230,81,0,0.95)', emoji:'🎯', def:'Special apps solve specific tasks.', ex:'Design, medical apps.'},
+            {k:'Packaged', x:720,y:300,color:'rgba(46,125,50,0.95)', emoji:'📦', def:'Packaged apps come ready-to-use.', ex:'Apps from stores.'},
+            {k:'Tailored', x:880,y:300,color:'rgba(230,81,0,0.95)', emoji:'🧩', def:'Tailored apps are customized for organizations.', ex:'Made for a specific need.'},
+            {k:'OSS', x:160,y:390,color:'rgba(46,125,50,0.95)', emoji:'🐧', def:'Open Source Software is freely usable and modifiable.', ex:'Linux, Firefox, LibreOffice.'}
+          ];
+
+          root.innerHTML=`
+            <div class="diag-header">🖼️ Hardware & Software Map — click any node to learn more</div>
+            <div class="diag-hint">Mobile uses accordions</div>
+
+            <div class="k7-svgWrap ksss-diag7-outer" style="overflow-x:auto; padding-bottom:8px;">
+              <svg viewBox="0 0 980 520" width="980" height="auto" style="max-width:none; display:block;">
+                <style>
+                  .k7-line{fill:none; stroke:rgba(26,35,126,0.25); stroke-width:4; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:1; opacity:0;}
+                  .k7-node{cursor:pointer;}
+                  .k7-nodeText{font-family:Poppins, sans-serif; font-weight:900; fill:white; font-size:12px; text-anchor:middle; dominant-baseline:middle;}
+                </style>
+
+                <text x="260" y="40" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="900" font-size="18" fill="rgba(26,35,126,0.95)">HARDWARE</text>
+                ${hw.map(n=>`
+                  <g class="k7-node" data-node="HW:${n.k}" transform="translate(${n.x},${n.y})">
+                    <circle cx="0" cy="0" r="26" fill="${n.color}" stroke="rgba(255,255,255,0.95)" stroke-width="4"/>
+                    <text class="k7-nodeText" x="0" y="-2">${n.emoji}</text>
+                  </g>
+                `).join('')}
+
+                <text x="760" y="40" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="900" font-size="18" fill="rgba(26,35,126,0.95)">SOFTWARE</text>
+                ${sw.map(n=>`
+                  <g class="k7-node" data-node="SW:${n.k}" transform="translate(${n.x+500},${n.y})">
+                    <circle cx="0" cy="0" r="26" fill="${n.color}" stroke="rgba(255,255,255,0.95)" stroke-width="4"/>
+                    <text class="k7-nodeText" x="0" y="-2">${n.emoji}</text>
+                  </g>
+                `).join('')}
+
+                ${[
+                  {x1:160,y1:60,x2:160,y2:150},{x1:160,y1:150,x2:320,y2:150},{x1:160,y1:150,x2:480,y2:120},{x1:160,y1:150,x2:480,y2:200},{x1:160,y1:150,x2:640,y2:150},
+                  {x1:160,y1:150,x2:760,y2:150},{x1:160,y1:150,x2:160,y2:260},{x1:160,y1:260,x2:320,y2:300},{x1:160,y1:260,x2:520,y2:300},{x1:160,y1:260,x2:720,y2:300},
+                  {x1:160+500,y1:60,x2:160+500,y2:170},{x1:160+500,y1:170,x2:320+500,y2:150},{x1:160+500,y1:170,x2:480+500,y2:170},{x1:160+500,y1:170,x2:640+500,y2:170},
+                  {x1:160+500,y1:170,x2:160+500,y2:260},{x1:160+500,y1:260,x2:320+500,y2:300},{x1:160+500,y1:260,x2:520+500,y2:300},{x1:160+500,y1:260,x2:720+500,y2:300},{x1:160+500,y1:260,x2:880+500,y2:300},{x1:160+500,y1:260,x2:160+500,y2:390}
+                ].map((l,idx)=>`
+                  <path class="k7-line" id="k7Line${idx}" d="M ${l.x1} ${l.y1} L ${l.x2} ${l.y2}"/>
+                `).join('')}
+              </svg>
+            </div>
+
+            <div class="k7-accordion" aria-label="Hardware and software accordion">
+              <div class="k7-accItem" style="border:1px solid var(--border); border-radius:14px; margin-top:12px; background:rgba(232,240,254,0.18); overflow:hidden;">
+                <div class="k7-accHead" data-panel="hw" style="padding:12px 14px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-weight:900;">Hardware <span>▾</span></div>
+                <div class="k7-accBody" id="k7AccHW" style="display:none; padding:12px 14px 14px 14px;">
+                  ${hw.slice(0,6).map(n=>`<div style="margin-top:10px; border:1px solid var(--border); border-radius:14px; padding:10px; background:rgba(232,240,254,0.25);"><div style="font-weight:900; color:var(--primary); font-family:Poppins, sans-serif;">${n.emoji} ${n.k}</div><div style="margin-top:6px; font-weight:800; color:var(--text-muted); font-size:13px;">${n.def}</div></div>`).join('')}
+                </div>
+              </div>
+              <div class="k7-accItem" style="border:1px solid var(--border); border-radius:14px; margin-top:12px; background:rgba(232,240,254,0.18); overflow:hidden;">
+                <div class="k7-accHead" data-panel="sw" style="padding:12px 14px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-weight:900;">Software <span>▾</span></div>
+                <div class="k7-accBody" id="k7AccSW" style="display:none; padding:12px 14px 14px 14px;">
+                  ${sw.slice(0,6).map(n=>`<div style="margin-top:10px; border:1px solid var(--border); border-radius:14px; padding:10px; background:rgba(232,240,254,0.25);"><div style="font-weight:900; color:var(--primary); font-family:Poppins, sans-serif;">${n.emoji} ${n.k}</div><div style="margin-top:6px; font-weight:800; color:var(--text-muted); font-size:13px;">${n.def}</div></div>`).join('')}
+                </div>
+              </div>
+            </div>
+
+          `;
+
+          // animate lines draw-in
+          const animLines=root.querySelectorAll('.k7-line');
+          animLines.forEach((p,idx)=>{
+            p.style.opacity='1';
+            p.style.transition=`opacity .2s ease ${idx*60}ms`;
+            setTimeout(()=>{ p.style.opacity='1'; }, idx*60);
+          });
+
+          const tooltip=document.getElementById('ksssDiagTip');
+          const hide=()=>{ if(tooltip){tooltip.classList.remove('show'); tooltip.setAttribute('aria-hidden','true');} };
+          const showNode=(node,anchor)=>{
+            let n=null;
+            if(node.startsWith('HW:')) n=hw.find(x=>x.k===node.slice(3));
+            if(node.startsWith('SW:')) n=sw.find(x=>x.k===node.slice(3));
+            if(!tooltip || !n) return;
+            tooltip.innerHTML=`
+              <div class="row">
+                <h4>🧠 ${n.k}</h4>
+                <button class="close" type="button" id="ksssDiagTipCloseBtn">✖</button>
+              </div>
+              <p>${n.def}</p>
+              <p style="margin-top:8px; color:var(--accent); font-weight:900;">Example: ${n.ex}</p>
+            `;
+            tooltip.classList.add('show');
+            tooltip.setAttribute('aria-hidden','false');
+            const r=anchor.getBoundingClientRect();
+            tooltip.style.left=(r.left+r.width/2)+'px';
+            tooltip.style.top=r.top+'px';
+            const btn=tooltip.querySelector('#ksssDiagTipCloseBtn');
+            if(btn) btn.onclick=hide;
+          };
+
+          root.querySelectorAll('.k7-node').forEach(node=>{
+            node.addEventListener('click',(e)=>{
+              e.stopPropagation();
+              showNode(node.dataset.node,node);
+            });
+          });
+
+          root.querySelectorAll('.k7-accHead').forEach(head=>{
+            head.addEventListener('click',()=>{
+              const panel=head.dataset.panel;
+              const body = panel==='hw' ? root.querySelector('#k7AccHW') : root.querySelector('#k7AccSW');
+              const isOpen=body.style.display==='block';
+              body.style.display = isOpen ? 'none' : 'block';
+            });
+          });
+
+          // basic mobile visibility
+          const mobileStyleId='ksss-diag7-mobile';
+          if(!document.getElementById(mobileStyleId)){
+            const s=document.createElement('style');
+            s.id=mobileStyleId;
+            s.textContent=`
+              .k7-accordion{display:none;}
+              @media (max-width:767px){ .k7-svgWrap{display:none;} .k7-accordion{display:block;} }
+            `;
+            document.head.appendChild(s);
+          }
+
+          DIAGRAMS._ui.fadeIn(root);
+        },
+
++
+         chapter2-timeline: (el) => { 
+           el.innerHTML = `
+          el.innerHTML = `
+            <div style="padding:12px 6px 6px;">
+              <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:10px;">
+                <div>
+                  <div style="font-family:Poppins, sans-serif; font-weight:900; color:var(--primary); font-size:16px;">Chapter 2 · Computer History Timeline</div>
+                  <div style="margin-top:4px; color:var(--text-muted); font-weight:900; font-size:12px;">Click a marker to learn more</div>
+                </div>
+                <div style="display:flex; gap:8px; align-items:center;">
+                  <div class="mini-fill" style="width:120px; height:10px; border:1px solid rgba(26,35,126,0.10); background:linear-gradient(90deg, var(--accent), var(--highlight)); border-radius:999px;"></div>
+                  <div style="font-weight:900; color:var(--accent); font-size:12px;">Progressive eras</div>
+                </div>
+              </div>
+
+              <div style="background:rgba(232,240,254,0.35); border:1px solid var(--border); border-radius:14px; padding:14px;">
+                <div style="position:relative;">
+                  <div style="height:8px; background:rgba(26,35,126,0.10); border:1px solid rgba(26,35,126,0.10); border-radius:999px; margin:14px 10px; position:relative;">
+                    <div style="position:absolute; left:0; top:-1px; bottom:-1px; width:100%; background:linear-gradient(90deg, rgba(21,101,192,0.35), rgba(255,235,59,0.25)); opacity:0.55;"></div>
+                  </div>
+
+                  <div style="display:flex; justify-content:space-between; padding:0 10px;">
+                    <button class="timeline-dot" type="button" data-idx="0" aria-label="Abacus" style="cursor:pointer; width:40px; height:40px; border-radius:50%; border:1px solid rgba(21,101,192,0.30); background:rgba(21,101,192,0.12); color:var(--accent); font-size:18px; font-weight:900;">🧮</button>
+                    <button class="timeline-dot" type="button" data-idx="1" aria-label="Pascaline" style="cursor:pointer; width:40px; height:40px; border-radius:50%; border:1px solid rgba(21,101,192,0.30); background:rgba(40,53,147,0.12); color:#283593; font-size:18px; font-weight:900;">⚙️</button>
+                    <button class="timeline-dot" type="button" data-idx="2" aria-label="Babbage" style="cursor:pointer; width:40px; height:40px; border-radius:50%; border:1px solid rgba(21,101,192,0.30); background:rgba(232,240,254,0.75); color:#1a237e; font-size:18px; font-weight:900;">🔧</button>
+                    <button class="timeline-dot" type="button" data-idx="3" aria-label="Harvard Mark I" style="cursor:pointer; width:40px; height:40px; border-radius:50%; border:1px solid rgba(21,101,192,0.30); background:rgba(21,101,192,0.10); color:var(--accent); font-size:18px; font-weight:900;">🔌</button>
+                    <button class="timeline-dot" type="button" data-idx="4" aria-label="ENIAC" style="cursor:pointer; width:40px; height:40px; border-radius:50%; border:1px solid rgba(21,101,192,0.30); background:rgba(0,0,0,0.02); color:#0d47a1; font-size:18px; font-weight:900;">💡</button>
+                    <button class="timeline-dot" type="button" data-idx="5" aria-label="UNIVAC + Stored Program" style="cursor:pointer; width:40px; height:40px; border-radius:50%; border:1px solid rgba(21,101,192,0.30); background:rgba(21,101,192,0.08); color:#1a237e; font-size:18px; font-weight:900;">🏛️</button>
+                  </div>
+                </div>
+
+                <div id="chapter2TimelineDetail" style="margin-top:12px;">
+                  <div class="did-you-know" style="margin:0 0 10px;">
+                    <b>Start here:</b> Early tools → mechanical steps → electric automation → electronic computers
+                  </div>
+                  <div id="chapter2TimelineCard" style="background:#fff; border:1px solid var(--border); border-radius:14px; padding:14px;">
+                    <div style="font-family:Poppins, sans-serif; font-weight:900; color:var(--primary); font-size:15px;">🧮 Abacus (~3000 BC)</div>
+                    <div style="margin-top:6px; color:var(--text-muted); font-weight:900; font-size:12px;">Beads slide using fixed rules for fast arithmetic.</div>
+                    <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:8px;">
+                      <span style="padding:7px 10px; border-radius:999px; background:rgba(21,101,192,0.10); border:1px solid rgba(21,101,192,0.18); font-weight:900; color:var(--accent);">Addition</span>
+                      <span style="padding:7px 10px; border-radius:999px; background:rgba(232,240,254,0.60); border:1px solid rgba(224,231,255,0.8); font-weight:900; color:var(--text-primary);">Subtraction</span>
+                      <span style="padding:7px 10px; border-radius:999px; background:rgba(255,235,59,0.22); border:1px solid rgba(255,235,59,0.55); font-weight:900; color:#7a5c00;">Speed</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          `;
+
+          const detailData = [
+            { title: '🧮 Abacus (~3000 BC)', sub: 'Beads slide using fixed rules for fast arithmetic.', pills: ['Addition','Subtraction','Speed'] },
+            { title: '⚙️ Pascaline (1642)', sub: 'Mechanical carry helps add and subtract accurately.', pills: ['Gears','Carry mechanism','Precision'] },
+            { title: '🔧 Difference Engine & Analytical Engine (1820s–1830s)', sub: 'Automatic tables + early ideas of programmability (punched cards).', pills: ['Tables','Programs (concept)','Error reduction'] },
+            { title: '🔌 Harvard Mark I (1944)', sub: 'Relay-controlled automation bridges mechanical and electronic eras.', pills: ['Relays','Automation','WWII work'] },
+            { title: '💡 ENIAC (1945)', sub: 'First general-purpose electronic digital computers using vacuum tubes.', pills: ['Vacuum tubes','Very fast','General-purpose'] },
+            { title: '🏛️ UNIVAC & Stored Program (1950s)', sub: 'Computers run by loading programs—architecture for modern computing.', pills: ['Stored program','Real-world use','Foundation'] }
+          ];
+
+          const cardEl = el.querySelector('#chapter2TimelineCard');
+          const buttons = el.querySelectorAll('.timeline-dot');
+
+          const render = (idx) => {
+            const d = detailData[idx] || detailData[0];
+            cardEl.innerHTML = `
+              <div style="font-family:Poppins, sans-serif; font-weight:900; color:var(--primary); font-size:15px;">${d.title}</div>
+              <div style="margin-top:6px; color:var(--text-muted); font-weight:900; font-size:12px;">${d.sub}</div>
+              <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:8px;">
+                ${d.pills.map(p => `<span style="padding:7px 10px; border-radius:999px; background:rgba(21,101,192,0.10); border:1px solid rgba(21,101,192,0.18); font-weight:900; color:var(--accent);">${p}</span>`).join('')}
+              </div>
+            `;
+
+            buttons.forEach(b => {
+              b.style.transform = (Number(b.dataset.idx) === idx) ? 'translateY(-2px) scale(1.02)' : 'none';
+              b.style.background = (Number(b.dataset.idx) === idx) ? 'rgba(255,235,59,0.30)' : '';
+            });
+          };
+
+          buttons.forEach(b => b.addEventListener('click', () => render(Number(b.dataset.idx))));
+        },
+        ipo: (el) => {
+          el.innerHTML = `
+            <div class="diag-wrap" style="position:relative;">
+              <div id="ipoSvgWrap">
+                <svg viewBox="0 0 700 220" width="100%" height="auto" role="img" aria-label="IPO cycle diagram">
+                  <style>
+                    .ipo-box{fill:#1565c0;stroke:#fff;stroke-width:2;}
+                    .ipo-box2{fill:#283593;}
+                    .ipo-box3{fill:#0d47a1;}
+                    .ipo-box4{fill:#2e7d32;}
+                    .ipo-label{font:700 18px Inter, sans-serif;fill:#fff;}
+                    .ipo-emoji{font:700 22px Inter, sans-serif;}
+                    .ipo-arrow{stroke:#fff;stroke-width:4;fill:none;opacity:.9;marker-end:url(#m);}
+                    .ipo-hint{font:900 12px Inter, sans-serif;fill:#fff;opacity:.85;}
+                    .ipo-t{font:700 13px Inter, sans-serif;fill:#1a237e;}
+                  </style>
+                  <defs>
+                    <marker id="m" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">
+                      <path d="M0,0 L0,6 L6,3 z" fill="#fff"></path>
+                    </marker>
+                  </defs>
+
+                  <rect x="30" y="40" rx="18" ry="18" width="150" height="80" class="ipo-box" data-tooltip="INPUT" data-tip="Enter raw data & instructions (keyboard, mouse, scanner)."> </rect>
+                  <text x="105" y="75" text-anchor="middle" class="ipo-label">INPUT</text>
+                  <text x="105" y="105" text-anchor="middle" class="ipo-emoji">📥</text>
+
+                  <rect x="190" y="40" rx="18" ry="18" width="150" height="80" class="ipo-box2" data-tooltip="PROCESS" data-tip="CPU transforms data using program instructions." ></rect>
+                  <text x="265" y="75" text-anchor="middle" class="ipo-label">PROCESS</text>
+                  <text x="265" y="105" text-anchor="middle" class="ipo-emoji">⚙️</text>
+
+                  <rect x="350" y="40" rx="18" ry="18" width="150" height="80" class="ipo-box3" data-tooltip="OUTPUT" data-tip="Results are shown to the user (monitor, printer, speaker)."></rect>
+                  <text x="425" y="75" text-anchor="middle" class="ipo-label">OUTPUT</text>
+                  <text x="425" y="105" text-anchor="middle" class="ipo-emoji">📤</text>
+
+                  <rect x="510" y="40" rx="18" ry="18" width="160" height="80" class="ipo-box4" data-tooltip="STORAGE" data-tip="Save data for future use (RAM, hard disk, USB, cloud)."></rect>
+                  <text x="590" y="75" text-anchor="middle" class="ipo-label">STORAGE</text>
+                  <text x="590" y="105" text-anchor="middle" class="ipo-emoji">💾</text>
+
+                  <path d="M 180 80 L 190 80" class="ipo-arrow" />
+                  <path d="M 340 80 L 350 80" class="ipo-arrow" />
+                  <path d="M 510 80 L 510 80" />
+
+                  <text x="350" y="185" text-anchor="middle" class="ipo-hint">Click any box for examples</text>
+                </svg>
+              </div>
+
+              <div id="ipoTooltip" class="diag-tooltip" style="top:18px; left:18px;"></div>
+              <div class="diag-click-hint">Interactive tooltips + click-to-explain</div>
+            </div>
+          `;
+
+          const tooltip = el.querySelector('#ipoTooltip');
+          const boxes = el.querySelectorAll('[data-tip]');
+
+          const showTip = (target) => {
+            const tip = target.getAttribute('data-tip') || '';
+            tooltip.innerHTML = `<b>${target.getAttribute('data-tooltip')}</b><div style="margin-top:6px;opacity:.9;">${tip}</div>`;
+            tooltip.classList.add('show');
+          };
+
+          const moveTip = (target, evt) => {
+            const r = el.getBoundingClientRect();
+            const x = evt.clientX - r.left + 12;
+            const y = evt.clientY - r.top + 12;
+            tooltip.style.left = Math.max(12, Math.min(x, r.width - 260)) + 'px';
+            tooltip.style.top = Math.max(12, y) + 'px';
+          };
+
+          boxes.forEach(b => {
+            b.addEventListener('mouseenter', (evt) => {
+              showTip(b);
+              moveTip(b, evt);
+            });
+            b.addEventListener('mousemove', (evt) => moveTip(b, evt));
+            b.addEventListener('mouseleave', () => tooltip.classList.remove('show'));
+            b.addEventListener('click', (evt) => {
+              showTip(b);
+              moveTip(b, evt);
+            });
+          });
+        }
+      };
+
+      function renderRead(html) {
+        const contentPanel = document.getElementById('learnViewHost');
+        contentPanel.innerHTML = html;
+
+        // apply syntax highlighting to <code>/<pre> if present
+        contentPanel.querySelectorAll('pre code, code').forEach(el => {
+          el.style.fontFamily = 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace';
+          el.style.background = 'rgba(21,101,192,0.08)';
+          el.style.border = '1px solid rgba(21,101,192,0.18)';
+          el.style.padding = '2px 6px';
+          el.style.borderRadius = '8px';
+        });
+
+        // animate paragraphs/callouts
+        contentPanel.querySelectorAll('p, .info-box, .warn-box, .success-box, .did-you-know, .char-card, table').forEach((el,i)=>{
+          el.style.opacity = 0;
+          el.style.transform = 'translateY(12px)';
+          setTimeout(()=>{
+            el.style.transition = 'all 0.35s ease';
+            el.style.opacity = 1;
+            el.style.transform = 'translateY(0)';
+          }, i*100);
+        });
+      }
+
+      function renderSlides(slides) {
+        const contentPanel = document.getElementById('learnViewHost');
+        slideIndex = Math.max(0, Math.min(slideIndex, slides.length - 1));
+        const s = slides[slideIndex];
+
+        // clear any old timers
+        if (slideAutoTimer) { clearInterval(slideAutoTimer); slideAutoTimer = null; }
+
+        const autoBtnLabel = autoAdvance ? '⏸️ Auto' : '▶ Auto';
+
+        const html = `
+          <div class="lesson-slide" style="background:${s.bg}; position:relative;">
+            <div class="lesson-slide-topright">${slideIndex + 1} / ${slides.length}</div>
+            <div style="display:flex; justify-content:space-between; gap:14px; align-items:flex-start;">
+              <div>
+                <div class="lesson-slide-icon">${s.icon || ''}</div>
+                <div class="lesson-slide-title">${s.title || ''}</div>
+                <div class="lesson-slide-subtitle">${s.subtitle || ''}</div>
+              </div>
+              <div></div>
+            </div>
+
+            <div class="lesson-slide-points">
+              ${(s.points||[]).map(p=>`<div class="lesson-slide-point">${p}</div>`).join('')}
+            </div>
+
+            <div class="lesson-slide-nav">
+              <button class="lesson-slide-btn" type="button" id="slidePrev">← Prev</button>
+              <div class="lesson-slide-dots" aria-label="slide indicators">
+                ${Array.from({length:slides.length}).map((_,i)=>`<div class="lesson-slide-dot ${i===slideIndex?'active':''}" data-idx="${i}"></div>`).join('')}
+              </div>
+              <button class="lesson-slide-btn" type="button" id="slideNext">Next →</button>
+            </div>
+
+            <div class="lesson-auto-wrap">
+              <button class="lesson-auto-toggle" type="button" id="slideAutoToggle">${autoBtnLabel}</button>
+            </div>
+          </div>
+        `;
+
+        contentPanel.innerHTML = html;
+
+        // slide transition
+        const slideEl = contentPanel.querySelector('.lesson-slide');
+        slideEl.classList.add('lesson-slide-enter');
+        requestAnimationFrame(()=>{
+          slideEl.classList.remove('lesson-slide-enter');
+          slideEl.classList.add('lesson-slide-active');
+        });
+
+        const prev = document.getElementById('slidePrev');
+        const next = document.getElementById('slideNext');
+        const dots = contentPanel.querySelectorAll('.lesson-slide-dot');
+        const toggle = document.getElementById('slideAutoToggle');
+
+        const go = (idx) => {
+          slideIndex = (idx + slides.length) % slides.length;
+          renderSlides(slides);
+        };
+
+        prev.onclick = () => go(slideIndex - 1);
+        next.onclick = () => go(slideIndex + 1);
+        dots.forEach(d=>{
+          d.onclick = ()=> go(Number(d.dataset.idx));
+        });
+
+        const stopAuto = () => {
+          if (slideAutoTimer) { clearInterval(slideAutoTimer); slideAutoTimer = null; }
+          autoAdvance = false;
+        };
+        const startAuto = () => {
+          stopAuto();
+          autoAdvance = true;
+          slideAutoTimer = setInterval(()=>{
+            slideIndex = Math.min(slides.length - 1, slideIndex + 1);
+            if (slideIndex === slides.length - 1) { stopAuto(); }
+            else renderSlides(slides);
+          }, 2800);
+        };
+
+        toggle.onclick = () => {
+          if (autoAdvance) stopAuto(); else startAuto();
+          renderSlides(slides);
+        };
+
+        window.onkeydown = (e) => {
+          // only when slides is visible
+          if (!document.getElementById('learnTabSlides')?.className) {}
+          if (e.key === 'ArrowLeft') go(slideIndex - 1);
+          if (e.key === 'ArrowRight') go(slideIndex + 1);
+        };
+
+        // When tab buttons are used, re-render will happen anyway.
+      }
+
+      function renderDiagram(diagramId) {
+        const contentPanel = document.getElementById('learnViewHost');
+        contentPanel.innerHTML = '';
+        if (!diagramId) {
+          contentPanel.innerHTML = '<div class="coming" style="padding:16px;"><h2 style="font-size:16px;">Diagram</h2><p>No diagram available.</p></div>';
+          return;
+        }
+        const fn = DIAGRAMS[diagramId];
+        if (!fn) {
+          contentPanel.innerHTML = '<div class="coming" style="padding:16px;"><h2 style="font-size:16px;">Diagram</h2><p>No diagram available for this diagramId.</p></div>';
+          return;
+        }
+        fn(contentPanel);
+      }
+
+      function renderSummary(summaryData) {
+        const contentPanel = document.getElementById('learnViewHost');
+        const rows = (summaryData?.rows || summaryData || []);
+        const print = `
+          <div class="summary-actions">
+            <button class="btn primary" type="button" onclick="window.print()">🖨️ Print Summary</button>
+          </div>
+        `;
+
+        const tableRows = rows.map((r, i) => {
+          const bg = r.color || (i % 2 === 0 ? 'rgba(232,240,254,0.35)' : 'rgba(240,244,255,0.95)');
+          return `<tr class="summary-row" style="background:${bg}"><td style="width:34%; font-weight:900; color:#1a237e;">${r.term}</td><td>${r.definition}<div style="margin-top:6px; opacity:.95; font-size:13px;">${r.example || ''}</div></td></tr>`;
+        }).join('');
+
+        contentPanel.innerHTML = `
+          <div class="summary-wrap">
+            ${print}
+            <table class="summary-table">
+              <thead>
+                <tr>
+                  <th>Term</th>
+                  <th>Definition + Example</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${tableRows}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      function renderContent(chId, topicId, mode) {
+        const topic = (LESSON_DATA[chId]?.topics || []).find(t => t.id === topicId);
+        if (!topic) return;
+
+        document.getElementById('learnTopicHeading').textContent = `${topic.id} ${topic.title}`;
+        document.getElementById('learnTopicSubheading').textContent = `${LESSON_DATA[chId].title} · Topic ${topicId}`;
+
+        if (mode === 'read') return renderRead(topic.read);
+        if (mode === 'slides') return renderSlides(topic.slides || []);
+        if (mode === 'diagram') return renderDiagram(topic.diagramId);
+        if (mode === 'summary') return renderSummary(topic.summary);
+      }
+
+      // Topic click will call renderContent(chId, topicId, mode)
+
+      /* =============================
+         Part B — Chapter 1 content (legacy, disabled)
+         ============================= */
+
+      /*
+        Legacy lesson-data block removed.
+
+        This block previously caused parsing issues (“Invalid or unexpected token”) due to
+        partially-commented / mismatched tokens inside an enormous inline script.
+
+        The active lesson data is defined below in the modern `LESSON_DATA` constant.
+      */
+
+const LESSON_DATA = {
+
+        ch1: {
+
+
+          title: 'Computer Fundamentals',
+          topics: [
+            {
+              id: '1.1',
+              title: 'What is a Computer?',
+              read: `
+                <h2>1.1 What is a Computer?</h2>
+                <div class="def-box">A computer is an electronic device that accepts data as input, processes it according to a set of instructions, and produces meaningful results as output.</div>
+                <p>A computer is one of the greatest inventions of the 20th century. The word <strong>"computer"</strong> comes from the Latin word <strong>"computare"</strong> which means to calculate or to reckon.</p>
+                <p>Unlike a simple calculator that only does arithmetic, a computer can store programs, make decisions, control other machines, connect to networks, and process text, images, audio and video.</p>
+                <p>A computer works on the simple four-step principle called the <strong>IPO Cycle</strong>: Input → Process → Output → Store.</p>
+                <div class="did-you-know">💡 Did you know? Early computers were so large they filled entire rooms!</div>
+                <h3>Key Points:</h3>
+                <ul class="key-list">
+                  <li>Computer = electronic device for processing data</li>
+                  <li>Word comes from Latin "computare" = to calculate</li>
+                  <li>Works on IPO Cycle: Input → Process → Output → Store</li>
+                  <li>Used in medicine, education, banking, science, entertainment</li>
+                </ul>
+              `,
+              slides: [
+                { bg: '#1a237e', title: 'Chapter 1', subtitle: 'Computer Fundamentals', icon: '🖥️', points: [] },
+                { bg: '#1565c0', title: 'What is a Computer?', subtitle: 'Definition', icon: '💻', points: ['Electronic device for processing data', "Latin: computare = to calculate", 'Accepts Input → Processes → Gives Output', 'Can store data for future use'] },
+                { bg: '#283593', title: 'IPO Cycle', subtitle: 'How a computer works', icon: '🔄', points: ['Input via keyboard/mouse', 'CPU processes using instructions', 'Output on monitor/printer', 'Store results in memory/storage'] },
+                { bg: '#0d47a1', title: 'Where used?', subtitle: 'Applications', icon: '🌐', points: ['Hospitals', 'Banks', 'Schools', 'Space'] },
+                { bg: '#1a237e', title: 'Summary', subtitle: 'Chapter 1.1 Key Points', icon: '📝', points: ['Computer = data processing device', 'Latin: computare = to calculate', 'IPO cycle is the foundation', 'Most versatile machine'] }
+              ],
+              diagram: 'ipo',
+              summary: ['Computer = electronic device', 'Latin: computare = to calculate', 'IPO: Input → Process → Output → Store', 'Used in all fields of life', 'Most versatile machine ever built']
+            },
+            {
+              id: '1.2',
+              title: 'Characteristics of Computer',
+              read: `
+                <h2>1.2 Characteristics of Computer</h2>
+                <p>Computers have six key characteristics that make them far more capable than humans for certain tasks.</p>
+                <div class="char-card"><h3>⚡ Speed</h3><p>A computer can perform millions of calculations quickly and accurately.</p></div>
+                <div class="char-card"><h3>🎯 Accuracy</h3><p>Computers perform calculations with 100% accuracy when input and instructions are correct.</p></div>
+                <div class="char-card"><h3>💪 Diligence</h3><p>Computers never get tired and can run continuously for long periods.</p></div>
+                <div class="char-card"><h3>🌐 Versatility</h3><p>A computer can perform many types of tasks like writing, browsing, gaming and controlling devices.</p></div>
+                <div class="char-card"><h3>💾 Storage</h3><p>Computers store enormous amounts of data in small physical space.</p></div>
+                <div class="char-card"><h3>🤖 Automation</h3><p>Once programmed, computers execute tasks automatically without human intervention.</p></div>
+              `,
+              slides: [
+                { bg: '#1a237e', title: 'Characteristics', subtitle: '6 Key Features', icon: '⭐', points: [] },
+                { bg: '#1565c0', title: '⚡ Speed', subtitle: 'Very fast processing', icon: '⚡', points: ['Millions of calculations in seconds', 'Measured in GHz/MIPS/FLOPS', 'Runs computations in real time', 'Predicts and simulates quickly'] },
+                { bg: '#7c4dff', title: '🎯 Accuracy', subtitle: '100% correct', icon: '🎯', points: ['Never makes arithmetic mistakes', 'GIGO principle', 'Trusted for critical tasks', 'Errors come from wrong input'] },
+                { bg: '#00897b', title: '💪 Diligence', subtitle: 'Works 24/7', icon: '💪', points: ['Never gets tired', 'Same performance always', 'Ideal for monitoring', 'Runs continuously'] },
+                { bg: '#1a237e', title: 'Summary', subtitle: 'Key Points', icon: '📝', points: ['Speed', 'Accuracy', 'Diligence', 'Versatility', 'Storage', 'Automation'] }
+              ],
+              diagram: 'characteristics',
+              summary: ['Speed', 'Accuracy', 'Diligence', 'Versatility', 'Storage', 'Automation']
+            },
+            {
+              id: '1.3',
+              title: 'Functions of Computer (IPO Cycle)',
+              read: `
+                <h2>1.3 Functions of Computer — IPO Cycle</h2>
+                <p>Every computer operation follows the IPO cycle.</p>
+                <div class="def-box">IPO Cycle: Input → Process → Output → Storage</div>
+                <div class="char-card"><h3>📥 Input</h3><p>Data is entered using input devices.</p></div>
+                <div class="char-card"><h3>⚙️ Process</h3><p>The CPU processes data using program instructions.</p></div>
+                <div class="char-card"><h3>📤 Output</h3><p>Results are shown using output devices.</p></div>
+                <div class="char-card"><h3>💾 Storage</h3><p>Data and results are saved for future use.</p></div>
+              `,
+              slides: [
+                { bg: '#1a237e', title: 'IPO Cycle', subtitle: 'How computers work', icon: '🔄', points: ['Input', 'Process', 'Output', 'Storage'] },
+                { bg: '#1565c0', title: '📥 Input', subtitle: 'Entering data', icon: '⌨️', points: ['Keyboard', 'Mouse', 'Scanner', 'Microphone'] },
+                { bg: '#7c4dff', title: '⚙️ Process', subtitle: 'CPU transforms', icon: '🧠', points: ['CPU', 'ALU', 'Control', 'Instructions'] },
+                { bg: '#00897b', title: '📤 Output', subtitle: 'Present results', icon: '🖥️', points: ['Monitor', 'Printer', 'Speaker', 'Projector'] },
+                { bg: '#e65100', title: '💾 Storage', subtitle: 'Save for later', icon: '💾', points: ['RAM', 'Hard disk', 'USB', 'Cloud'] }
+              ],
+              diagram: 'ipo',
+              summary: ['Input: enter data', 'Process: CPU transforms', 'Output: show results', 'Storage: save for later']
+            },
+            {
+              id: '1.4',
+              title: 'Data vs Information',
+              read: `
+                <h2>1.4 Data vs Information</h2>
+                <p>Data are raw facts, while information is processed data with meaning.</p>
+                <table class="compare-table">
+                  <tr><th>Data</th><th>Information</th></tr>
+                  <tr><td>Raw facts</td><td>Processed and meaningful</td></tr>
+                  <tr><td>No context</td><td>Has context and purpose</td></tr>
+                </table>
+                <p>For example, the marks 85, 72, 91, 68 are data; after processing we get meaningful results like total, average and grade.</p>
+              `,
+              slides: [
+                { bg: '#1a237e', title: 'Data vs Information', subtitle: 'Key distinction', icon: '📊', points: ['Data = raw facts', 'Information = processed meaning'] },
+                { bg: '#1565c0', title: 'Data', subtitle: 'Raw input', icon: '🔢', points: ['Numbers', 'Text', 'Images', 'Symbols'] },
+                { bg: '#00897b', title: 'Information', subtitle: 'Meaningful output', icon: '💡', points: ['Has context', 'Helps decisions', 'Accurate and relevant'] },
+                { bg: '#7c4dff', title: 'Transform', subtitle: 'Data → Info', icon: '🔄', points: ['CPU processes', 'Organizes and presents', 'Produces useful output'] },
+                { bg: '#1a237e', title: 'Summary', subtitle: 'Remember', icon: '📝', points: ['Data is input', 'Information is output'] }
+              ],
+              diagram: 'data-info',
+              summary: ['Data = raw facts', 'Information = processed and meaningful', 'CPU transforms data into information']
+            },
+            {
+              id: '1.5',
+              title: 'Hardware vs Software',
+              read: `
+                <h2>1.5 Hardware vs Software</h2>
+                <p><strong>Hardware</strong> are physical parts you can touch; <strong>Software</strong> are programs/instructions you cannot touch.</p>
+                <table class="compare-table">
+                  <tr><th>Hardware</th><th>Software</th></tr>
+                  <tr><td>Physical components</td><td>Programs and instructions</td></tr>
+                  <tr><td>Examples: CPU, RAM, HDD</td><td>Examples: Windows, MS Word</td></tr>
+                </table>
+                <p>Hardware needs software to perform tasks, and software needs hardware to run.</p>
+              `,
+              slides: [
+                { bg: '#1a237e', title: 'Hardware vs Software', subtitle: 'Two sides', icon: '⚙️', points: ['Hardware = body', 'Software = mind'] },
+                { bg: '#1565c0', title: 'Hardware', subtitle: 'Physical parts', icon: '🖥️', points: ['CPU', 'RAM', 'Monitor', 'Keyboard'] },
+                { bg: '#7c4dff', title: 'Software', subtitle: 'Programs', icon: '💾', points: ['OS', 'Browser', 'Applications', 'Games'] },
+                { bg: '#00897b', title: 'Together', subtitle: 'Computer System', icon: '🤝', points: ['Both are required', 'One cannot work alone'] },
+                { bg: '#1a237e', title: 'Summary', subtitle: 'Remember', icon: '📝', points: ['Hardware + Software = Computer System'] }
+              ],
+              diagram: 'hw-sw',
+              summary: ['Hardware: physical components', 'Software: programs/instructions', 'Together form a computer system']
+            },
+            {
+              id: '1.6',
+              title: 'Firmware and Liveware',
+              read: `
+                <h2>1.6 Firmware and Liveware</h2>
+                <p><strong>Firmware</strong> is permanent software stored in hardware (often in ROM). It controls basic device operations.</p>
+                <p><strong>Liveware</strong> means humans: engineers, programmers, operators and end users who design and use the computer system.</p>
+              `,
+              slides: [
+                { bg: '#1a237e', title: 'Firmware & Liveware', subtitle: 'Two special parts', icon: '⚡', points: [] },
+                { bg: '#1565c0', title: '⚡ Firmware', subtitle: 'Stored in hardware', icon: '🔧', points: ['Stored in ROM', 'Controls device startup', 'Example: BIOS'] },
+                { bg: '#00897b', title: '👤 Liveware', subtitle: 'Human element', icon: '👨‍💻', points: ['Engineers', 'Programmers', 'Operators', 'End users'] },
+                { bg: '#1a237e', title: 'Summary', subtitle: 'Remember', icon: '📝', points: ['Firmware controls low-level operations', 'Liveware provides purpose and use'] }
+              ],
+              diagram: 'fw-lw',
+              summary: ['Firmware = permanent software (e.g., BIOS)', 'Liveware = humans who use/design the system']
+            }
+          ]
+        },
+        ch2: {
+          title: 'History of Computer',
+          topics: [
+            {
+              id: '2.1',
+              title: 'Why Study the History of Computers?',
+              read: `
+                <h2>2.1 Why Study the History of Computers?</h2>
+                <div class="info-box">The history of computers spans thousands of years — from simple counting tools made of beads to artificial intelligence systems that can write poetry, diagnose cancer, and drive cars.</div>
+
+                <p>Understanding this history helps us appreciate how human ingenuity, persistence, and creativity built the digital world we live in today.</p>
+
+                <p>Every technology we use today stands on the shoulders of thousands of years of human curiosity and invention. The smartphone in your pocket exists because of:</p>
+                <ul class="key-list">
+                  <li>Blaise Pascal's mechanical calculator (1642)</li>
+                  <li>Charles Babbage's engine design (1833)</li>
+                  <li>Ada Lovelace's pioneering algorithms (1843)</li>
+                  <li>Vacuum tube engineering (1940s)</li>
+                  <li>Transistor inventors (1950s)</li>
+                  <li>Microprocessor designers (1970s)</li>
+                </ul>
+
+                <div class="did-you-know">💡 Did you know? When you click a mouse, you are using technology whose lineage traces back to ideas created long before electricity was widely used.</div>
+
+                <p>Computer historians divide this journey into three broad eras:</p>
+
+                <div class="char-card"><h3>🧩 The Mechanical Era</h3><p>(~3000 BC to 1940s) — calculating machines built from gears, levers, and wheels.</p></div>
+                <div class="char-card"><h3>⚡ The Electromechanical Era</h3><p>(1930s–1940s) — electricity first powers calculating machines.</p></div>
+                <div class="char-card"><h3>💡 The Electronic Era</h3><p>(1945 to present) — vacuum tubes, then transistors, then integrated circuits, and finally microprocessors bring the modern computer age.</p></div>
+
+                <div class="warn-box">Computers follow instructions exactly. History matters because it shows how people learned to give better instructions to machines.</div>
+
+                <div class="nepal-box">In the same way that Nepal’s computers expanded in classrooms, offices, and homes, the world also expanded from “a few machines for scientists” to “computers for everyone.”</div>
+              `,
+              slides: [
+                { bg: '#1a237e', title: 'History of Computer', subtitle: 'Chapter 2 · Key ideas', icon: '📜', points: [] },
+                { bg: '#1565c0', title: 'Three Eras', subtitle: 'How computing evolved', icon: '🧭', points: ['Mechanical Era', 'Electromechanical Era', 'Electronic Era', 'Modern Era ideas begin later'] },
+                { bg: '#283593', title: 'Abacus + Napier', subtitle: 'Early calculation tools', icon: '🧮', points: ['Abacus: beads for fast arithmetic', "Napier's Bones: multiplication with numbered rods", 'Logarithms helped turn multiplication into addition'] },
+                { bg: '#0d47a1', title: 'Pascaline', subtitle: 'First real mechanical calculator', icon: '⚙️', points: ['Gears and carry mechanism', 'Helps with addition and subtraction', 'Built from 1642 by Blaise Pascal'] },
+                { bg: '#1a237e', title: 'Babbage', subtitle: 'Difference Engine & Analytical Engine', icon: '🔧', points: ['Automatic tables (Difference Engine)', 'General-purpose plan (Analytical Engine)', 'Program concept with punched cards'] },
+                { bg: '#1565c0', title: 'Ada Lovelace', subtitle: 'The first algorithm', icon: '👩‍💻', points: ['Translated Babbage’s engine paper', 'Added notes with step-by-step procedure', 'Saw computing as more than calculation'] },
+                { bg: '#283593', title: 'Mark I', subtitle: 'Electromechanical bridge', icon: '🔌', points: ['Completed in 1944', 'Uses relays and automated sequences', 'Used for Navy calculations during WWII'] },
+                { bg: '#0d47a1', title: 'ENIAC', subtitle: 'The electronic start', icon: '💡', points: ['First general-purpose electronic digital computer', 'Uses vacuum tubes', 'Far faster than relay machines'] },
+                { bg: '#1a237e', title: 'UNIVAC + Von Neumann', subtitle: 'Stored-program design', icon: '🏛️', points: ['UNIVAC enters business use', 'Von Neumann: stored program idea', 'Architecture still underlies most computers'] },
+                { bg: '#2e7d32', title: 'Computers in Nepal', subtitle: 'Technology reaches society', icon: '🇳🇵', points: ['1972: IBM 1401 for Statistics', '1990s: training + personal computers', 'Today: government, banks, schools, disaster monitoring'] }
+              ],
+              diagramId: 'chapter2-timeline',
+              summary: ['Human need drove new machines', 'Mechanical → electromechanical → electronic', 'Key thinkers shaped the idea of programmability', 'Computers became society-wide tools', 'Nepal’s adoption followed global trends']
+            },
+            {
+              id: '2.2',
+              title: 'The Mechanical Era (3000 BC – 1940s)',
+              read: `
+                <h2>2.2 The Mechanical Era (3000 BC – 1940s)</h2>
+
+                <p>Before electricity powered calculation, humans relied on physical tools. In the Mechanical Era, computing meant building machines from gears, levers, wheels, and carefully designed mechanisms.</p>
+
+                <div class="char-card"><h3>🧮 The Abacus (~3000 BC) — Humanity’s First Calculator</h3><p>The abacus is the oldest known calculating device, invented approximately 5,000 years ago in ancient Mesopotamia and China.</p><p>It is a rectangular wooden frame with rods (or wires) and beads that slide using fixed rules. Skilled users can perform addition, subtraction, multiplication, and division with remarkable speed.</p><p>In some regions, abacuses were used into the 20th century and are still used today to teach children arithmetic fundamentals.</p></div>
+
+                <div class="char-card"><h3>📏 Napier’s Bones (1617) — Multiplication Made Physical</h3><p>In 1617, Scottish mathematician John Napier created “Napier’s Bones,” numbered rods used to multiply and divide by aligning patterns.</p><p>Napier also invented logarithms. Logarithms turned multiplication into addition, making complex calculations (like astronomical ones) much easier.</p><p>Napier is also associated with early use of the decimal point to separate whole numbers and fractions — a notation still used worldwide.</p></div>
+
+                <div class="char-card"><h3>⚙️ Pascaline (1642) — The First Mechanical Calculator</h3><p>In 1642, Blaise Pascal built the Pascaline to help his father, a tax accountant, with repetitive calculations.</p><p>It used gears and wheels with a carry mechanism. When a digit wheel completes a full rotation (10 digits), the neighboring wheel advances automatically.</p><p>Approximately 50 Pascalines were built, and nine still exist in museums today. It could perform addition and subtraction; multiplication required repeated addition.</p></div>
+
+                <div class="char-card"><h3>🔧 Babbage’s Difference Engine & Analytical Engine (1822–1833)</h3><p>Charles Babbage designed the Difference Engine to compute and print mathematical tables automatically, reducing human errors.</p><p>Although disputes and funding prevented full completion during his lifetime, a replica was successfully built in 1991, confirming the correctness of his design.</p><p>His Analytical Engine (1833) went further: it proposed a general-purpose computing machine with punched-card programming, a store for numbers, a “mill” for operations, and conditional decision-making. Conceptually, it resembles a modern computer built one century earlier.</p></div>
+
+                <div class="char-card"><h3>👩‍💻 Ada Lovelace (1843) — The World’s First Programmer</h3><p>Ada Lovelace, fascinated by Babbage’s Analytical Engine, translated a paper about the engine and added extensive notes.</p><p>Her notes included what historians recognize as the world’s first computer algorithm: a procedure for calculating Bernoulli numbers.</p><p>Ada also understood the deeper idea: the machine is a symbol manipulator, meaning it could produce music, graphics, and more, if rules and data are provided.</p></div>
+
+                <div class="char-card"><h3>🃏 Hollerith Tabulating Machine (1890) — Punch Cards Become Practical</h3><p>Herman Hollerith built an electromechanical punch card system to process U.S. Census data in 1890.</p><p>Cards encoded information as holes, and the machine counted and sorted automatically.</p><p>He later founded a company that evolved into IBM, and the punch-card idea influenced early computer data processing for decades.</p></div>
+
+                <div class="nepal-box">These inventions show that “computation” has never been only about electricity. Even in Nepal’s modern classrooms, the same core idea—giving machines clear steps—comes from this long Mechanical Era history.</div>
+              `,
+              slides: [
+                { bg: '#1a237e', title: 'Mechanical Era', subtitle: '3000 BC → 1940s', icon: '🧱', points: ['Beads, rods, gears, and wheels', 'Physical mechanisms perform steps', 'Humans design “rules” into machines'] },
+                { bg: '#1565c0', title: 'Abacus', subtitle: 'Beads that slide', icon: '🧮', points: ['Rows and beads', 'Fast arithmetic', 'Used across regions for centuries'] },
+                { bg: '#283593', title: "Napier’s Bones", subtitle: 'Multiplication tool', icon: '📏', points: ['Numbered rods', 'Patterns for multiplication', 'Logarithms simplify complex work'] },
+                { bg: '#0d47a1', title: 'Pascaline', subtitle: 'Carry mechanism', icon: '⚙️', points: ['Gears and wheels', 'Digit “carry” like 9+1=10', 'First true mechanical calculator'] },
+                { bg: '#1a237e', title: 'Babbage', subtitle: 'Engines', icon: '🔧', points: ['Difference Engine: tables', 'Analytical Engine: general-purpose', 'Punched cards concept'] },
+                { bg: '#1565c0', title: 'Ada Lovelace', subtitle: 'Algorithm idea', icon: '👩‍💻', points: ['Algorithm for Bernoulli numbers', 'Computation as symbols', 'Vision beyond calculation'] },
+                { bg: '#283593', title: 'Hollerith', subtitle: 'Punch cards', icon: '🃏', points: ['Holes encode data', 'Count and sort automatically', 'Gave rise to IBM systems'] }
+              ],
+              diagramId: 'chapter2-timeline',
+              summary: ['Abacus: first calculator tool', "Napier: multiplication + logarithms", 'Pascal: mechanical carry', 'Babbage: engines with programmability', 'Lovelace: first algorithm', 'Hollerith: punch cards for data']
+            },
+            {
+              id: '2.3',
+              title: 'The Electromechanical Era (1930s–1940s)',
+              read: `
+                <h2>2.3 The Electromechanical Era (1930s–1940s)</h2>
+
+                <p>The Electromechanical Era began when machines started using electricity to perform calculation tasks.</p>
+
+                <p>Instead of only gears and levers, engineers combined moving mechanical parts with electrically controlled systems such as relays. This created a bridge between earlier mechanical designs and later fully electronic computers.</p>
+
+                <div class="char-card"><h3>🔌 Harvard Mark I (1944) — The Bridge Between Eras</h3><p>The Harvard Mark I (IBM Automatic Sequence Controlled Calculator, ASCC) was completed in 1944 with Howard Aiken of Harvard University and IBM.</p><p>It was extremely large: about 16 metres long, 2.4 metres tall, and weighing around 4.5 tonnes.</p><p>Inside it used mechanical components controlled by electricity, including thousands of relays and kilometres of wiring.</p><p>The Mark I could add quickly and multiply with impressive speed for its time, and it was used by the U.S. Navy for calculations during World War II.</p></div>
+
+                <p>This era taught engineers an important lesson: electricity could automate calculation sequences, reducing the need for human labor in repetitive mathematical work.</p>
+
+                <div class="warn-box">Even though the Mark I was advanced, the transition to fully electronic computers was already happening—electronic machines were faster and more flexible.</div>
+
+                <div class="nepal-box">The idea of “automation for public needs” is similar to why Nepal adopted computers for statistics, banking, and administration: society needs results faster than humans can compute by hand.</div>
+              `,
+              slides: [
+                { bg: '#1a237e', title: 'Electromechanical Era', subtitle: 'Electricity + mechanisms', icon: '🔌', points: ['Relays control steps', 'Mechanical motion still exists', 'Faster than purely mechanical machines'] },
+                { bg: '#1565c0', title: 'Harvard Mark I', subtitle: 'ASCC (1944)', icon: '🏗️', points: ['Massive machine', 'Relay-controlled calculations', 'Used in WWII for Navy work'] },
+                { bg: '#283593', title: 'Why It Mattered', subtitle: 'Bridge to electronics', icon: '🪄', points: ['Automated sequences', 'Reduced human error', 'Prepared engineers for vacuum-tube computers'] }
+              ],
+              diagramId: 'chapter2-timeline',
+              summary: ['Uses electricity to automate', 'Relay-controlled machine steps', 'Example: Harvard Mark I', 'Bridge toward electronic computers']
+            },
+            {
+              id: '2.4',
+              title: 'The Electronic Era (1945–Present)',
+              read: `
+                <h2>2.4 The Electronic Era (1945–Present)</h2>
+
+                <p>In 1945, the computer age changed dramatically. Electronic devices could switch signals extremely quickly, enabling general-purpose computation at a speed impossible for mechanical systems.</p>
+
+                <div class="char-card"><h3>💡 ENIAC (1945) — The Dawn of the Computer Age</h3><p>ENIAC stands for Electronic Numerical Integrator and Computer.</p><p>It was completed at the University of Pennsylvania and became the first general-purpose, fully electronic digital computer.</p><p>ENIAC used 18,000 vacuum tubes, switching signals rapidly.</p><p>It was about 1,000 times faster than earlier relay-based systems and could calculate complex trajectories far more quickly than manual methods.</p></div>
+
+                <div class="char-card"><h3>🏛️ UNIVAC (1951) — Computers Enter the World</h3><p>UNIVAC I (Universal Automatic Computer) was one of the first commercially produced electronic computers in the United States.</p><p>It became famous in 1952 when CBS News used it to predict a presidential election result.</p><p>The public became aware that computers were not just laboratory tools—they could produce real-world predictions and support business, government, and media.</p></div>
+
+                <div class="char-card"><h3>💭 Von Neumann Architecture — The Blueprint of Modern Computers</h3><p>John von Neumann proposed an architecture in which a computer stores both its data and its program instructions in memory.</p><p>This “stored program” idea makes computers flexible: to do a new task, you load a new program rather than rewiring the machine.</p><p>Today, almost all general-purpose computers still follow this architecture concept.</p></div>
+
+                <div class="did-you-know">💡 Did you know? The difference between “a machine that does one task” and “a computer that can do many tasks” is mostly the stored-program idea.</div>
+
+                <div class="nepal-box">As computers became smaller and cheaper globally, Nepal’s schools, offices, and banks adopted them—just like computers everywhere moved from research labs to everyday life.</div>
+              `,
+              slides: [
+                { bg: '#1a237e', title: 'Electronic Era', subtitle: '1945 → Present', icon: '💻', points: ['Vacuum tubes → transistors', 'Integrated circuits', 'Microprocessors', 'Stored programs'] },
+                { bg: '#1565c0', title: 'ENIAC', subtitle: 'First electronic general computer', icon: '💡', points: ['18,000 vacuum tubes', 'Much faster than relay machines', 'Ballistic calculations'] },
+                { bg: '#283593', title: 'UNIVAC', subtitle: 'Public impact', icon: '🏛️', points: ['Commercial success', 'Election prediction', 'Computers enter media'] },
+                { bg: '#0d47a1', title: 'Von Neumann', subtitle: 'Stored-program architecture', icon: '🧠', points: ['Program + data in memory', 'Easy to change tasks', 'Foundation of modern computers'] }
+              ],
+              diagramId: 'chapter2-timeline',
+              summary: ['Vacuum tubes enabled fast switching', 'UNIVAC proved practical value', 'Stored program made computers universal', 'Architecture still dominates']
+            },
+            {
+              id: '2.5',
+              title: 'History of Computers in Nepal',
+              read: `
+                <h2>2.5 History of Computers in Nepal</h2>
+
+                <p>Nepal’s journey with computers began in the 1970s, when computers were introduced mainly for government and research purposes.</p>
+
+                <div class="char-card"><h3>🇳🇵 1972 — The First Major Computer in Nepal</h3><p>In 1972, the government imported an IBM 1401 — a second-generation transistor-based computer — for the Department of Statistics.</p><p>It was used to process census and statistical data.</p><p>The machine was located in Kathmandu and operated by a small group of trained technicians. The general public did not have access.</p></div>
+
+                <div class="char-card"><h3>📚 1990s — Expansion Through Education and Training</h3><p>The real expansion of computing began in the 1990s when political changes in 1990 opened Nepal to foreign trade and investment.</p><p>Computer training centres appeared, and personal computers became available for purchase.</p><p>Colleges started offering computer-related subjects, and students learned to use software like DOS and early versions of Windows.</p></div>
+
+                <div class="char-card"><h3>🌐 Internet Era — 1990s to 2000</h3><p>By the mid-1990s, Nepal was connected to the internet.</p><p>By around 2000, internet cafes became common in Kathmandu and other major cities.</p><p>This connected students to global information and online learning resources.</p></div>
+
+                <div class="char-card"><h3>🏦 Today — Computers in Daily Life</h3><p>Computers are now part of almost every area: government services, tax collection systems, national identification databases, banking transactions, and online communication.</p><p>Nepal’s IT industry also provides jobs for software developers, including opportunities to work remotely for international companies.</p><p>Schools introduce computers early, building digital literacy for the next generation.</p></div>
+
+                <div class="nepal-box">ICIMOD (International Centre for Integrated Mountain Development) in Kathmandu uses high-performance computers and satellite data to monitor glaciers, track climate change, and predict disasters—helping protect lives in the Hindu Kush Himalaya region.</div>
+              `,
+              slides: [
+                { bg: '#1a237e', title: 'Computers in Nepal', subtitle: 'A timeline of adoption', icon: '🇳🇵', points: ['1972: IBM 1401 for statistics', '1990s: training + PCs', 'Internet growth and e-services', 'Modern IT + disaster monitoring'] },
+                { bg: '#1565c0', title: '1972', subtitle: 'Government use', icon: '🏛️', points: ['IBM 1401', 'Department of Statistics', 'Limited access', 'Run by trained technicians'] },
+                { bg: '#283593', title: '1990s', subtitle: 'Education grows', icon: '🎓', points: ['Training centres', 'Personal computers', 'Computer science courses', 'Typing + software learning'] },
+                { bg: '#0d47a1', title: 'Today', subtitle: 'Widespread impact', icon: '📱', points: ['Government administration', 'Banking systems', 'Schools + digital literacy', 'ICIMOD climate monitoring'] }
+              ],
+              diagramId: 'chapter2-timeline',
+              summary: ['1972: IBM 1401 for statistics', '1990s: expansion through education', 'Internet: mid-1990s onward', 'Today: government, banking, schools, IT industry']
+            }
+          ]
+        },
+        ch3: {
+          title: 'Generations of Computer',
+          topics: [
+            {
+              id: '3.1',
+              title: 'What is a Computer Generation?',
+              read: `
+                <h2>3.1 What is a Computer Generation?</h2>
+                <div class="info-box">A generation of computers means a major phase in computer history, based on the technology used.</div>
+
+                <h3 class="lesson-h3">How Generations Are Defined</h3>
+                <p class="lesson-p">Generations are grouped by changes in key components such as vacuum tubes, transistors, integrated circuits, and microprocessors.</p>
+
+                <div class="success-box">As technology improved, computers became smaller, faster, cheaper, and more efficient.</div>
+
+                <h3 class="lesson-h3">Common Idea: Progress</h3>
+                <p class="lesson-p">Each generation solved problems of the previous one. For example: heat, size, speed, and power consumption.</p>
+
+                <div class="did-you-know">Tip: When you see the word “generation,” think “upgrade in technology.”</div>
+              `,
+              slides: [
+                {
+                  bg: '#1a237e',
+                  title: 'Generations of Computers',
+                  subtitle: 'Technology upgrades',
+                  icon: '⏳',
+                  points: [
+                    'Generation = major tech phase',
+                    'Based on hardware technology used',
+                    'Each new generation is more advanced',
+                    'Smaller, faster, and more efficient'
+                  ]
+                },
+                {
+                  bg: '#1565c0',
+                  title: 'Why Upgrade Happens',
+                  subtitle: 'Better performance',
+                  icon: '🚀',
+                  points: [
+                    'To reduce size and weight',
+                    'To improve speed',
+                    'To use less power',
+                    'To increase reliability'
+                  ]
+                },
+                {
+                  bg: '#283593',
+                  title: 'Key Components',
+                  subtitle: 'Different generations use different parts',
+                  icon: '🧱',
+                  points: [
+                    'Vacuum tubes (early)',
+                    'Transistors (next)',
+                    'Integrated circuits (later)',
+                    'Microprocessors (modern era)'
+                  ]
+                },
+                {
+                  bg: '#0d47a1',
+                  title: 'Result of Upgrades',
+                  subtitle: 'Better computers for everyone',
+                  icon: '📱',
+                  points: [
+                    'Computers became easier to use',
+                    'More tasks could be done',
+                    'Costs reduced',
+                    'Performance increased'
+                  ]
+                },
+                {
+                  bg: '#1a237e',
+                  title: 'Summary',
+                  subtitle: 'Remember',
+                  icon: '✅',
+                  points: [
+                    'A generation is based on hardware technology',
+                    'Upgrades bring improved speed and efficiency',
+                    'Technology improves over time',
+                    'Modern computers are the result of many upgrades'
+                  ]
+                }
+              ],
+              diagramId: 'generation-diagram',
+              summary: {
+                rows: [
+                  { term: 'Generation', definition: 'A phase of computers based on major technology changes.', example: 'Each generation uses different key hardware.', color: 'rgba(232,240,254,0.55)' },
+                  { term: 'Vacuum Tubes', definition: 'Used in early computers; large and generated heat.', example: 'Less efficient.', color: 'rgba(240,244,255,0.95)' },
+                  { term: 'Transistors', definition: 'Replaced vacuum tubes and improved efficiency.', example: 'Smaller and more reliable.', color: 'rgba(232,240,254,0.55)' },
+                  { term: 'Integrated Circuits', definition: 'Made computers even smaller and faster.', example: 'Many components on one chip.', color: 'rgba(240,244,255,0.95)' },
+                  { term: 'Microprocessors', definition: 'Power modern computers and many devices.', example: 'Used in phones and desktops.', color: 'rgba(232,240,254,0.55)' }
+                ]
+              }
+            }
+          ]
+        },
+        ch4: { title: 'Classification of Computer', topics: [ { id:'4.1', title:'Overview', read:'<h2>4.1 Overview</h2><p>Computers are classified by mechanism and size.</p>', slides:[], diagram:'', summary:[] } ] },
+        ch5: { title: 'Hardware and Software', topics: [ { id:'5.1', title:'Overview', read:'<h2>5.1 Overview</h2><p>Hardware and software together form a computer system.</p>', slides:[], diagram:'', summary:[] } ] }
+      };
+
+      let currentLesson = { chapterId: 'ch1', topicId: '1.1', mode: 'read' };
+      let currentSlide = 0;
+      let slideTotal = 0;
+
+      function setLearnViewActive(mode) {
+        const tabBtns = Array.from(document.querySelectorAll('[data-learn-view]'));
+        tabBtns.forEach(b => {
+          const is = b.dataset.learnView === mode;
+          b.style.background = is ? 'rgba(232,240,254,0.65)' : 'rgba(255,255,255,0.0)';
+          b.style.borderColor = is ? 'rgba(21,101,192,0.18)' : 'var(--border)';
+          b.style.color = is ? 'var(--accent)' : 'var(--text-muted)';
+        });
+      }
+
+      function getTopic(chapterId, topicId) {
+        const ch = LESSON_DATA[chapterId];
+        if (!ch) return null;
+        return (ch.topics || []).find(t => t.id === topicId) || null;
+      }
+
+      function renderTopicList(chapterId) {
+        const wrap = document.getElementById('learnTopicList');
+        if (!wrap) return;
+        const ch = LESSON_DATA[chapterId];
+        wrap.innerHTML = '';
+        if (!ch) return;
+
+        (ch.topics || []).forEach(topic => {
+          const isActive = currentLesson.topicId === topic.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chapter-item';
+          btn.style.width = '100%';
+          btn.style.textAlign = 'left';
+          btn.style.padding = '12px';
+          btn.style.background = isActive ? 'rgba(232,240,254,0.85)' : 'rgba(232,240,254,0.25)';
+          btn.style.borderColor = isActive ? 'rgba(21,101,192,0.55)' : 'var(--border)';
+          btn.innerHTML = `<div style="font-family:Poppins, sans-serif; font-weight:900; color:var(--primary);">${topic.id} · ${topic.title}</div><div style="margin-top:6px; font-size:12px; font-weight:900; color:var(--text-muted);">✓ Marked as read when opened</div>`;
+          btn.addEventListener('click', () => {
+            currentLesson.chapterId = chapterId;
+            currentLesson.topicId = topic.id;
+            renderTopicContent(chapterId, topic.id, currentLesson.mode);
+            renderTopicList(chapterId);
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderReadMode(topic) {
+        if (!topic) return '';
+        return topic.read;
+      }
+
+      function renderSlidesMode(topic) {
+        if (!topic || !topic.slides || !topic.slides.length) {
+          return '<div class="coming"><h2>Slides</h2><p>No slides available yet for this topic.</p></div>';
+        }
+        slideTotal = topic.slides.length;
+        currentSlide = Math.min(currentSlide, slideTotal - 1);
+        const s = topic.slides[currentSlide];
+        return `
+          <div class="slide-container" style="background:${s.bg}">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+              <div>
+                <div class="slide-icon">${s.icon || ''}</div>
+                <div class="slide-title">${s.title}</div>
+                <div class="slide-subtitle">${s.subtitle || ''}</div>
+              </div>
+              <div style="font-weight:900; opacity:.9;">${currentSlide+1} / ${slideTotal}</div>
+            </div>
+            <div style="margin-top:10px;">
+              ${(s.points||[]).map(p => `<div class="slide-point">${p}</div>`).join('')}
+            </div>
+            <div class="slide-nav">
+              <button class="slide-btn" type="button" id="learnSlidePrev">← Prev</button>
+              <div class="slide-dots" aria-label="slide dots">
+                ${Array.from({length: slideTotal}).map((_,i)=>`<div class="dot ${i===currentSlide?'active':''}" data-idx="${i}"></div>`).join('')}
+              </div>
+              <button class="slide-btn" type="button" id="learnSlideNext">Next →</button>
+            </div>
+          </div>
+        `;
+      }
+
+      function diagramSvg(type, topic) {
+        if (type === 'ipo') {
+          return `
+            <div style="overflow:auto;">
+              <svg viewBox="0 0 700 160" width="100%" height="auto" role="img" aria-label="IPO cycle diagram">
+                <style>
+                  .box{fill:#1565c0;stroke:#fff;stroke-width:2;}
+                  .box2{fill:#7c4dff;}
+                  .box3{fill:#2e7d32;}
+                  .box4{fill:#e65100;}
+                  .label{font:700 18px Inter, sans-serif;fill:#fff;}
+                  .emoji{font:700 22px Inter, sans-serif;}
+                  .dash{stroke:#fff;stroke-width:3;fill:none;stroke-dasharray:8 10;animation:dashMove 1s linear infinite;opacity:.9;}
+                  @keyframes dashMove{to{stroke-dashoffset:-40}}
+                </style>
+                <rect x="30" y="40" rx="16" ry="16" width="160" height="80" class="box"/>
+                <text x="110" y="70" text-anchor="middle" class="label">INPUT</text>
+                <text x="110" y="97" text-anchor="middle" class="emoji">⌨️🖱️</text>
+
+                <rect x="270" y="40" rx="16" ry="16" width="160" height="80" class="box2"/>
+                <text x="350" y="70" text-anchor="middle" class="label">PROCESS</text>
+                <text x="350" y="97" text-anchor="middle" class="emoji">⚙️</text>
+
+                <rect x="510" y="40" rx="16" ry="16" width="160" height="80" class="box3"/>
+                <text x="590" y="70" text-anchor="middle" class="label">OUTPUT</text>
+                <text x="590" y="97" text-anchor="middle" class="emoji">🖥️🔊</text>
+
+                <path d="M 190 80 L 270 80" class="dash"/>
+                <path d="M 430 80 L 510 80" class="dash"/>
+
+                <path d="M 350 120 L 350 135" stroke="#fff" stroke-width="4" fill="none"/>
+                <rect x="270" y="125" rx="18" ry="18" width="160" height="50" class="box4"/>
+                <text x="350" y="154" text-anchor="middle" class="label" style="font-size:16px;">STORAGE</text>
+              </svg>
+            </div>
+          `;
+        }
+        if (type === 'characteristics') {
+          return `<div class="coming" style="padding:16px;">Characteristics Diagram: Interactive hexagon grid pending due to previous JS syntax errors.</div>`;
+        }
+
+        if (type === 'data-info') {
+          return `
+            <div class="diag-wrap" style="position:relative;">
+              <div style="text-align:center; margin-bottom:10px; font-weight:900; color:var(--primary);">Click anywhere to replay the flow</div>
+              <div class="flow-box" style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; justify-content:center;">
+                <div class="box-raw" style="min-width:240px; background:rgba(232,240,254,0.55); border:1px solid var(--border); border-radius:14px; padding:14px; position:relative;">
+                  <div style="position:absolute; top:-10px; left:12px; background:rgba(26,35,126,0.08); border:1px solid var(--border); padding:6px 10px; border-radius:999px; font-size:12px; font-weight:900; color:var(--text-muted);">Meaningless alone</div>
+                  <div style="font-family:Poppins; font-weight:900; color:var(--primary);">RAW DATA</div>
+                  <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap; font-weight:900;">
+                    <span style="display:inline-block; padding:8px 10px; border-radius:12px; background:rgba(255,235,59,0.25); border:1px solid rgba(255,235,59,0.4);">85</span>
+                    <span style="display:inline-block; padding:8px 10px; border-radius:12px; background:rgba(21,101,192,0.12); border:1px solid rgba(21,101,192,0.18);">72</span>
+                    <span style="display:inline-block; padding:8px 10px; border-radius:12px; background:rgba(0,137,123,0.12); border:1px solid rgba(0,137,123,0.18);">91</span>
+                    <span style="display:inline-block; padding:8px 10px; border-radius:12px; background:rgba(40,53,147,0.10); border:1px solid rgba(40,53,147,0.18);">Amrit</span>
+                    <span style="display:inline-block; padding:8px 10px; border-radius:12px; background:rgba(232,240,254,0.7); border:1px solid var(--border);">8A</span>
+                  </div>
+                </div>
+
+                <div style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+                  <div style="font-size:12px; font-weight:900; color:var(--text-muted);">Input</div>
+                  <div style="width:54px; height:54px; border-radius:16px; display:grid; place-items:center; background:rgba(21,101,192,0.10); border:1px solid rgba(21,101,192,0.18);">
+                    <div id="gearSpinner" style="font-size:26px;">⚙️</div>
+                  </div>
+                  <div style="font-size:12px; font-weight:900; color:var(--text-muted);">Output</div>
+                </div>
+
+                <div class="box-info" style="min-width:240px; background:rgba(232,245,233,0.55); border:1px solid rgba(46,125,50,0.25); border-radius:14px; padding:14px; position:relative;">
+                  <div style="position:absolute; top:-10px; left:12px; background:rgba(46,125,50,0.10); border:1px solid rgba(46,125,50,0.25); padding:6px 10px; border-radius:999px; font-size:12px; font-weight:900; color:var(--text-muted);">Meaningful and useful</div>
+                  <div style="font-family:Poppins; font-weight:900; color:var(--success);">INFORMATION</div>
+                  <div style="margin-top:10px; padding:12px; border-radius:12px; background:rgba(255,255,255,0.45); border:1px solid rgba(224,231,255,0.7); font-weight:900;">
+                    <div>Amrit, Class 8A</div>
+                    <div>Average: 83%</div>
+                    <div>Grade: B+</div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="dataInfoHint" style="text-align:center; margin-top:10px; color:var(--text-muted); font-weight:900; font-size:12px;">Animation will replay automatically once you click.</div>
+
+            </div>
+          `;
+        }
+
+        if (type === 'hw-sw') {
+          return `
+            <div class="coming" style="padding:16px;">
+              <h2 style="font-size:16px;">Hardware/Software Diagram</h2>
+              <p>Interactive mind map will render here.</p>
+            </div>
+          `;
+        }
+        if (type === 'generation-cards') {
+          return `<div class="coming" style="padding:16px;"><h2 style="font-size:16px;">Generation Cards</h2><p>Interactive generation cards will render here.</p></div>`;
+        }
+        if (type === 'classification-mindmap') {
+          return `<div class="coming" style="padding:16px;"><h2 style="font-size:16px;">Classification Mind Map</h2><p>Interactive classification mind map will render here.</p></div>`;
+        }
+        return `<div class="coming" style="padding:16px;"><h2 style="font-size:16px;">Diagram</h2><p>No diagram available for this topic yet.</p></div>`;
+      }
+
+      function renderDiagramMode(topic) {
+        if (!topic) return '';
+        return diagramSvg(topic.diagram, topic);
+      }
+
+      function renderSummaryMode(topic) {
+        if (!topic) return '';
+        const rows = (topic.summary || []).map(t => `<tr><td>${t}</td><td>Definition / Example</td></tr>`).join('');
+        return `
+          <div>
+            <div style="display:flex; justify-content:flex-end; margin-bottom:10px;">
+              <button class="btn primary" type="button" id="learnPrintSummary">Print Summary</button>
+            </div>
+            <table class="summary-table">
+              <tbody>
+                ${rows}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      function renderTopicContent(chapterId, topicId, mode) {
+        const topic = getTopic(chapterId, topicId);
+        const host = document.getElementById('learnViewHost');
+        if (!topic || !host) return;
+
+        // update heading
+        const chTitle = LESSON_DATA[chapterId]?.title || '';
+        document.getElementById('learnTopicHeading').textContent = topic.id + ' ' + topic.title;
+        document.getElementById('learnTopicSubheading').textContent = chTitle + ' · ' + (topic.title || 'Topic');
+
+        if (mode === 'read') {
+          host.innerHTML = renderReadMode(topic);
+        } else if (mode === 'slides') {
+          host.innerHTML = renderSlidesMode(topic);
+          const prev = document.getElementById('learnSlidePrev');
+          const next = document.getElementById('learnSlideNext');
+          const dots = host.querySelectorAll('.dot');
+          if (prev) prev.onclick = () => { currentSlide = Math.max(0, currentSlide - 1); renderTopicContent(chapterId, topicId, 'slides'); };
+          if (next) next.onclick = () => { currentSlide = Math.min(slideTotal - 1, currentSlide + 1); renderTopicContent(chapterId, topicId, 'slides'); };
+          dots.forEach(d => d.onclick = () => { currentSlide = Number(d.dataset.idx); renderTopicContent(chapterId, topicId, 'slides'); });
+          window.onkeydown = (e) => {
+            if (currentLesson.mode !== 'slides') return;
+            if (e.key === 'ArrowLeft') { currentSlide = Math.max(0, currentSlide - 1); renderTopicContent(chapterId, topicId, 'slides'); }
+            if (e.key === 'ArrowRight') { currentSlide = Math.min(slideTotal - 1, currentSlide + 1); renderTopicContent(chapterId, topicId, 'slides'); }
+          };
+        } else if (mode === 'diagram') {
+          host.innerHTML = renderDiagramMode(topic);
+        } else if (mode === 'summary') {
+          host.innerHTML = renderSummaryMode(topic);
+          const printBtn = document.getElementById('learnPrintSummary');
+          if (printBtn) printBtn.onclick = () => window.print();
+        }
+      }
+
+      function initLearn() {
+        const host = document.getElementById('learnViewHost');
+        const topicsPanel = document.getElementById('learnTopicsPanel');
+        if (!host || !topicsPanel) return;
+
+        // Chapter list in left sidebar: keep simple clickable chapters (Ch1-Ch5)
+        const chaptersTree = document.getElementById('learnChaptersTree');
+        if (chaptersTree) {
+          chaptersTree.innerHTML = '';
+          const entries = [ ['ch1', 'Chapter 1', '💻'], ['ch2', 'Chapter 2', '📜'], ['ch3', 'Chapter 3', '🧠'], ['ch4', 'Chapter 4', '🧩'], ['ch5', 'Chapter 5', '🛠️'] ];
+          entries.forEach(([cid, label, emoji]) => {
+            const el = document.createElement('button');
+            el.type = 'button';
+            el.className = 'chapter-item';
+            el.style.width = '100%';
+            el.style.textAlign = 'left';
+            el.style.padding = '12px';
+            el.style.background = currentLesson.chapterId === cid ? 'rgba(232,240,254,0.85)' : 'rgba(232,240,254,0.25)';
+            el.style.borderColor = currentLesson.chapterId === cid ? 'rgba(21,101,192,0.55)' : 'var(--border)';
+            el.innerHTML = `<div style="font-family:Poppins, sans-serif; font-weight:900; color:var(--primary);">${emoji} ${label}</div>`;
+            el.addEventListener('click', () => {
+              currentLesson.chapterId = cid;
+              const chLabel = `Chapter ${cid.replace('ch','')}`;
+              document.getElementById('learnActiveChapterLabel').textContent = chLabel;
+              renderTopicList(cid);
+              renderTopicContent(cid, LESSON_DATA[cid].topics[0].id, currentLesson.mode);
+            });
+            chaptersTree.appendChild(el);
+          });
+        }
+
+        renderTopicList(currentLesson.chapterId);
+        renderTopicContent(currentLesson.chapterId, currentLesson.topicId, currentLesson.mode);
+        setLearnViewActive(currentLesson.mode);
+
+        // view tab buttons
+        const tabBtns = Array.from(document.querySelectorAll('[data-learn-view]'));
+        tabBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            currentLesson.mode = btn.dataset.learnView;
+            setLearnViewActive(currentLesson.mode);
+            renderTopicContent(currentLesson.chapterId, currentLesson.topicId, currentLesson.mode);
+          });
+        });
+
+        // mark as read (simple local state only)
+        const markBtn = document.getElementById('markTopicReadBtn');
+        if (markBtn) {
+          markBtn.addEventListener('click', () => {
+            // lightweight: persist in existing LS.progress structure: topics read count only
+            const p = getProgress();
+            // map topic read to chapter % in a simple way: mark all topics in this demo ch1/ch2 placeholders not handled
+            // Update percent = 100 for chapter if user clicks mark
+            p.chapters[currentLesson.chapterId.replace('ch','')] = 100;
+            saveProgress(p);
+            renderHome();
+          });
+        }
+
+        // default load: Chapter 1 → Topic 1.1
+        currentLesson.chapterId = 'ch1';
+        currentLesson.topicId = '1.1';
+        currentLesson.mode = 'read';
+      }
+
+      // init once at DOMContentLoaded
+      initLearn();
+
+    });
+  </script>
+
+</body>
+</html>
+
